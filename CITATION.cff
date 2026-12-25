@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 15 — Materials Science & Mechanics of Materials Lab"
+abstract: "Interactive bilingual university lab (MURTAZA ENGINEERING & TECHNOLOGY LABS): tensile testing with genuine CSV curve analysis (regression Young's modulus, 0.2% offset yield, resilience/toughness), Mohr's circle with von Mises/Tresca, analytic beam bending, circular shaft torsion, Basquin/Goodman/Miner fatigue, and Ashby-chart materials selection. All values computed live with documented model limits and labelled typical material values."
+type: software
+authors:
+  - name: "Mortada"
+    alias: "Developer Mortada / المطور مرتضى"
+version: "1.0.0"
+date-released: "2026-12-25"
+url: "https://murtaza-omr.github.io/lab-materials-mechanics/"
+repository-code: "https://github.com/Murtaza-omr/lab-materials-mechanics"
+license: MIT
+keywords:
+  - materials science
+  - mechanics of materials
+  - tensile test
+  - Mohr circle
+  - beam bending
+  - torsion
+  - fatigue
+  - materials selection

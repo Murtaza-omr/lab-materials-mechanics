@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 15 — مختبر علم المواد وميكانيكا المواد | Materials Science &amp; Mechanics of Materials Lab</title>
+<meta name="description" content="مختبر جامعي تفاعلي: اختبار شد وتحليل CSV، دائرة مور، انحناء عوارض، التواء أعمدة، كلال Basquin وGoodman وMiner، واختيار مواد — محسوب لحظياً بحدود نموذج موثقة. Interactive university lab: tensile test with CSV analysis, Mohr circle, beam bending, shaft torsion, Basquin/Goodman/Miner fatigue and materials selection — computed live with documented model limits.">
+<meta name="author" content="Developer Mortada">
+<meta property="og:title" content="LAB 15 — Materials Science &amp; Mechanics of Materials Lab">
+<meta property="og:description" content="MURTAZA ENGINEERING &amp; TECHNOLOGY LABS — Developer: MURTAZA">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://murtaza-omr.github.io/lab-materials-mechanics/">
+<style>
+:root{--bg:#050b18;--bg2:#0a1428;--card:#0d1a33;--card2:#101f3d;--ink:#eaf4ff;--mut:#9db8d8;--em:#34ffb2;--ice:#38e1ff;--vio:#8a7dff;--pink:#ff5ea8;--warn:#ffd166;--bad:#ff6b6b;--line:rgba(56,225,255,.28)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(138,125,255,.22),transparent 60%),radial-gradient(1000px 500px at 10% 0%,rgba(52,255,178,.14),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:var(--ice)}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px 90px;position:relative;z-index:1}
+header.hero{padding:34px 0 10px;text-align:center}
+.kicker{letter-spacing:.22em;font-weight:800;color:var(--em);font-size:.82rem}
+h1{font-size:clamp(1.6rem,5vw,2.9rem);margin:.25em 0 .15em;line-height:1.3}
+.sub{color:var(--mut);max-width:880px;margin:0 auto}
+.dev{font-weight:800;color:var(--ice)}
+nav.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
+.btn,button.act{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(56,225,255,.08);color:var(--ink);text-decoration:none;font-weight:700;cursor:pointer;font-size:.95rem}
+.btn:hover,button.act:hover{background:rgba(56,225,255,.18)}
+button.act.primary{background:linear-gradient(90deg,rgba(52,255,178,.25),rgba(56,225,255,.25))}
+.langbar{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.langbar button{min-width:88px}
+.langbar button[aria-pressed="true"]{background:rgba(52,255,178,.28);border-color:var(--em)}
+section{margin-top:34px}
+h2{font-size:clamp(1.3rem,3.4vw,1.9rem);margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 14px;max-width:940px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+.kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px;min-height:104px}
+.kpi .kl{color:var(--mut);font-size:.86rem;font-weight:700}
+.kpi .kv{font-size:clamp(1.02rem,4.2vw,1.45rem);font-weight:900;color:var(--em);direction:ltr;text-align:start;unicode-bidi:isolate;word-break:break-word;overflow-wrap:anywhere;line-height:1.3}
+.kpi.warn{border-color:rgba(255,209,102,.75)}.kpi.warn .kv{color:var(--warn)}
+.kpi.bad{border-color:rgba(255,107,107,.8)}.kpi.bad .kv{color:var(--bad)}
+.kpi .ku{color:var(--ice);font-size:.85rem;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid2>*{min-width:0}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px 16px}
+.ctl label{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+.ctl .row{display:flex;align-items:center;gap:8px}
+.ctl input[type=number],.ctl input[type=text]{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:6px 8px;font-size:1rem;direction:ltr}
+.ctl select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:6px 8px;font-size:1rem}
+.ctl .unit{color:var(--mut);font-size:.85rem;white-space:nowrap}
+textarea{width:100%;min-height:110px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.results{margin-top:14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:320px}
+th,td{padding:8px 10px;border-bottom:1px solid rgba(56,225,255,.16);text-align:start;vertical-align:top}
+th{color:var(--ice)}
+td.v{font-weight:800;color:var(--em);direction:ltr;text-align:end;white-space:nowrap;unicode-bidi:isolate}
+html[dir=ltr] td.v{text-align:right}
+.warnbox{margin-top:12px;display:grid;gap:8px}
+.warn{border:1px solid rgba(255,209,102,.55);background:rgba(255,209,102,.1);color:#ffe9b0;border-radius:12px;padding:10px 12px;font-weight:700}
+.warn.bad{border-color:rgba(255,107,107,.6);background:rgba(255,107,107,.1);color:#ffc4c4}
+.warn.ok{border-color:rgba(52,255,178,.5);background:rgba(52,255,178,.08);color:#c9ffe9}
+canvas.plot{width:100%;height:auto;display:block;background:rgba(4,10,26,.65);border:1px solid var(--line);border-radius:16px;direction:ltr}
+.figcap{color:var(--mut);font-size:.9rem;margin-top:6px}
+.eq{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(4,10,26,.6);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.filewrap{position:relative;display:inline-flex}
+.filewrap input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.filewrap input[type=file]:focus-visible+label{outline:3px solid var(--em);outline-offset:2px}
+#eventLog{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:220px;overflow:auto}
+#eventLog li{border:1px solid rgba(56,225,255,.18);border-radius:10px;padding:7px 10px;color:var(--mut);font-size:.92rem}
+#eventLog b{color:var(--ice)}
+footer{margin-top:44px;text-align:center;color:var(--mut)}
+footer .card{padding:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Sabouna AI */
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 28%,#ff9a9a,#f43f3f 45%,#b3001b 100%);box-shadow:0 12px 34px rgba(244,63,63,.5);cursor:pointer;z-index:60;padding:0}
+#sabBtn .eye{position:absolute;top:24px;width:13px;height:17px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabBtn .pupil{position:absolute;width:6px;height:8px;background:#141414;border-radius:50%;left:3.5px;top:4.5px}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:18px;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:linear-gradient(180deg,#12244a,#0a1730);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:61;overflow:hidden}
+#sabPanel.open{display:flex}
+#sabHead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:900}
+#sabHead button{background:none;border:none;color:var(--ink);font-size:1.3rem;cursor:pointer;min-width:44px;min-height:44px}
+#sabMsgs{padding:12px 14px;overflow-y:auto;display:grid;gap:8px;flex:1}
+.msg{border-radius:14px;padding:9px 12px;max-width:92%;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:rgba(56,225,255,.12);justify-self:start}
+.msg.user{background:rgba(52,255,178,.18);justify-self:end}
+#sabQuick{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+#sabQuick button{border:1px solid var(--line);background:rgba(56,225,255,.08);color:var(--ink);border-radius:999px;padding:7px 11px;cursor:pointer;min-height:44px;font-size:.85rem}
+#sabForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+#sabInput{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:8px 10px;font-size:1rem}
+@media(max-width:480px){.kpis{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}.card{padding:14px}table{min-width:250px}footer a{display:inline-block;padding:8px 2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== MORTADA ANIMATION SYSTEM v2 (MZ-ANIM-V2-ALL) — حركة محسوسة فوراً على الهاتف بدون لمس ===== */
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes mz-spin{to{--mz-ang:360deg}}
+@keyframes mz-flow{to{background-position:200% 50%}}
+@keyframes mz-glowpulse{0%,100%{box-shadow:0 0 0 1px rgba(56,225,255,.25),0 8px 32px rgba(0,0,0,.35),0 0 22px rgba(52,255,178,.10)}50%{box-shadow:0 0 0 1px rgba(138,125,255,.45),0 8px 32px rgba(0,0,0,.35),0 0 34px rgba(56,225,255,.28)}}
+@keyframes mz-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mz-pulse-ic{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px rgba(56,225,255,.4))}50%{transform:scale(1.14);filter:drop-shadow(0 0 9px rgba(52,255,178,.85))}}
+@keyframes mz-shine{0%{transform:translateX(-160%) skewX(-18deg)}55%,100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes mz-kenburns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-1.5%,1.5%)}}
+@keyframes mz-barflow{to{background-position:200% 0}}
+.mz-scene{position:relative;height:300px;max-width:1180px;margin:16px auto 8px;border-radius:26px;overflow:hidden;
+ background:radial-gradient(120% 160% at 50% 0%,rgba(20,60,110,.55),rgba(4,10,26,.92) 65%);
+ border:1px solid rgba(56,225,255,.35);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 44px rgba(56,225,255,.18),inset 0 0 60px rgba(138,125,255,.12)}
+.mz-scene::before{content:"";position:absolute;inset:-2px;border-radius:28px;padding:2px;pointer-events:none;
+ background:conic-gradient(from var(--mz-ang),#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:mz-spin 6s linear infinite}
+.mz-scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.mz-scene .mz-cap{position:absolute;bottom:12px;inset-inline:0;text-align:center;font-weight:900;letter-spacing:.16em;
+ font-size:.8rem;color:#c9f6ff;text-shadow:0 0 14px rgba(56,225,255,.9);pointer-events:none}
+@media(max-width:640px){.mz-scene{height:270px;margin-inline:10px}}
+h1{background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+ animation:mz-flow 7s linear infinite;filter:drop-shadow(0 0 16px rgba(56,225,255,.35))}
+.card,.kpi,.tile,.panel,.stat,.glass{position:relative;overflow:hidden;animation:mz-glowpulse 4.5s ease-in-out infinite}
+.card:nth-child(3n),.kpi:nth-child(3n){animation-delay:1.2s}.card:nth-child(3n+1),.kpi:nth-child(3n+1){animation-delay:2.4s}
+.card::before,.kpi::before,.panel::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;pointer-events:none;
+ background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;animation:mz-barflow 5s linear infinite}
+.ic,svg.ic,.icon{animation:mz-float 3.6s ease-in-out infinite;transform-origin:center}
+.card .ic,.kpi .ic{animation:mz-pulse-ic 3s ease-in-out infinite}
+h2{position:relative}
+h2::after{content:"";display:block;height:3px;width:min(220px,60%);margin-top:8px;border-radius:3px;
+ background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;animation:mz-barflow 4s linear infinite}
+button,.btn,.act{position:relative;overflow:hidden}
+button::after,.btn::after,.act::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:mz-shine 3.8s ease-in-out infinite}
+img{animation:mz-kenburns 14s ease-in-out infinite alternate}
+.mz-particles{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.55;filter:saturate(1.7) brightness(1.6)}
+@media(prefers-reduced-motion:reduce){.mz-scene::before,h1,.card,.kpi,.tile,.panel,.stat,.glass,.ic,svg.ic,.icon,
+ h2::after,button::after,.btn::after,.act::after,img,.card::before,.kpi::before,.panel::before{animation:none!important}
+ .mz-particles{display:none}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="kicker">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 15</div>
+<h1 data-ar="مختبر علم المواد وميكانيكا المواد" data-en="Materials Science &amp; Mechanics of Materials Lab">مختبر علم المواد وميكانيكا المواد</h1>
+<p class="sub" data-ar="مختبر جامعي تفاعلي بحسابات حقيقية: اختبار شدّ مع تحليل CSV فعلي، دائرة مور والإجهادات الرئيسية، انحناء العوارض، التواء الأعمدة، كلال Basquin وGoodman وMiner، واختيار مواد بمخطط Ashby — القيم النموذجية والنماذج التعليمية موسومة صراحة وحدود النموذج موثقة، بلا أي ادعاء قياسات حقيقية." data-en="An interactive university lab with real calculations: tensile testing with genuine CSV analysis, Mohr's circle and principal stresses, beam bending, shaft torsion, Basquin/Goodman/Miner fatigue, and Ashby-chart materials selection — typical values and teaching models are explicitly labelled, model limits are documented, and no real measurements are claimed.">مختبر جامعي تفاعلي بحسابات حقيقية: اختبار شدّ مع تحليل CSV فعلي، دائرة مور والإجهادات الرئيسية، انحناء العوارض، التواء الأعمدة، كلال Basquin وGoodman وMiner، واختيار مواد بمخطط Ashby — القيم النموذجية والنماذج التعليمية موسومة صراحة وحدود النموذج موثقة، بلا أي ادعاء قياسات حقيقية.</p>
+<p class="dev" data-ar="المطور مرتضى / Developer Mortada · Developer: MURTAZA" data-en="Developer Mortada / المطور مرتضى · Developer: MURTAZA">المطور مرتضى / Developer Mortada · Developer: MURTAZA</p>
+<nav class="top" aria-label="Lab sections">
+<a class="btn" href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+<a class="btn" href="#tensile" data-ar="اختبار الشد" data-en="Tensile">اختبار الشد</a>
+<a class="btn" href="#mohr" data-ar="دائرة مور" data-en="Mohr">دائرة مور</a>
+<a class="btn" href="#beam" data-ar="الانحناء" data-en="Bending">الانحناء</a>
+<a class="btn" href="#torsion" data-ar="الالتواء" data-en="Torsion">الالتواء</a>
+<a class="btn" href="#fatigue" data-ar="الكلال" data-en="Fatigue">الكلال</a>
+<a class="btn" href="#materials" data-ar="اختيار المواد" data-en="Materials">اختيار المواد</a>
+<a class="btn" href="#theory" data-ar="النظرية والحدود" data-en="Theory &amp; limits">النظرية والحدود</a>
+<a class="btn" href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a>
+</nav>
+<div class="langbar" role="group" aria-label="Language">
+<button type="button" class="act" id="langAr" aria-pressed="true">العربية</button>
+<button type="button" class="act" id="langEn" aria-pressed="false">English</button>
+</div>
+</header>
+
+<section id="dashboard">
+<h2 data-ar="لوحة التحكم الحية" data-en="Live dashboard">لوحة التحكم الحية</h2>
+<p class="lead" data-ar="12 مؤشراً محسوباً لحظياً من مدخلات الوحدات الست أدناه — غيّر أي قيمة وستتحدث اللوحة والرسوم فوراً. لا أرقام زينة." data-en="12 indicators computed live from the six module inputs below — change any value and the dashboard and charts update instantly. No decorative numbers.">12 مؤشراً محسوباً لحظياً من مدخلات الوحدات الست أدناه — غيّر أي قيمة وستتحدث اللوحة والرسوم فوراً. لا أرقام زينة.</p>
+<div class="kpis" id="kpis"></div>
+<div class="btnrow">
+<button type="button" class="act primary" id="exportCsv" data-ar="تصدير النتائج CSV" data-en="Export results CSV">تصدير النتائج CSV</button>
+<button type="button" class="act" id="exportJson" data-ar="تصدير النتائج JSON" data-en="Export results JSON">تصدير النتائج JSON</button>
+</div>
+</section>
+
+<section id="tensile">
+<h2 data-ar="1 · اختبار الشدّ ومنحنى الإجهاد–الانفعال" data-en="1 · Tensile test &amp; stress–strain curve">1 · اختبار الشدّ ومنحنى الإجهاد–الانفعال</h2>
+<p class="lead" data-ar="اختر مادة بقيم نموذجية موسومة أو عدّل القيم: يُرسم منحنى بنموذج تعليمي ثنائي الخطية مع تصلّد ثم عنق (necking) — نموذج موسوم، ليس قياساً. أو استورد CSV حقيقياً بأعمدة strain,stress فيُحلَّل فعلياً: معامل يونغ بانحدار خطي مع R²، خضوع إزاحة 0.2% بتقاطع فعلي، UTS، كسر، مرونة ومتانة بتكامل شبه منحرف." data-en="Pick a material with labelled typical values or edit them: the curve is a labelled bilinear teaching model with hardening then necking — a model, not a measurement. Or import a real CSV with strain,stress columns and it is genuinely analysed: Young's modulus by linear regression with R², 0.2% offset yield by actual intersection, UTS, fracture, resilience and toughness by trapezoidal integration.">اختر مادة بقيم نموذجية موسومة أو عدّل القيم: يُرسم منحنى بنموذج تعليمي ثنائي الخطية مع تصلّد ثم عنق (necking) — نموذج موسوم، ليس قياساً. أو استورد CSV حقيقياً بأعمدة strain,stress فيُحلَّل فعلياً: معامل يونغ بانحدار خطي مع R²، خضوع إزاحة 0.2% بتقاطع فعلي، UTS، كسر، مرونة ومتانة بتكامل شبه منحرف.</p>
+<div class="card">
+<div class="controls">
+<div class="ctl"><label for="matSel" data-ar="المادة (قيم نموذجية موسومة)" data-en="Material (labelled typical values)">المادة (قيم نموذجية موسومة)</label>
+<select id="matSel">
+<option value="steel" data-ar="فولاذ إنشائي (نموذجي)" data-en="Structural steel (typical)">فولاذ إنشائي (نموذجي)</option>
+<option value="alu" data-ar="ألمنيوم 6061-T6 (نموذجي)" data-en="Aluminium 6061-T6 (typical)">ألمنيوم 6061-T6 (نموذجي)</option>
+<option value="copper" data-ar="نحاس (نموذجي)" data-en="Copper (typical)">نحاس (نموذجي)</option>
+<option value="ti" data-ar="تيتانيوم Ti-6Al-4V (نموذجي)" data-en="Titanium Ti-6Al-4V (typical)">تيتانيوم Ti-6Al-4V (نموذجي)</option>
+<option value="custom" data-ar="مخصص (عدّل القيم)" data-en="Custom (edit values)">مخصص (عدّل القيم)</option>
+</select></div>
+<div class="ctl"><label for="tE" data-ar="معامل يونغ E" data-en="Young's modulus E">معامل يونغ E</label><div class="row"><input type="number" id="tE" value="200" min="1" max="2000" step="1"><span class="unit">GPa</span></div></div>
+<div class="ctl"><label for="tSy" data-ar="إجهاد الخضوع σy" data-en="Yield strength σy">إجهاد الخضوع σy</label><div class="row"><input type="number" id="tSy" value="350" min="1" max="5000" step="5"><span class="unit">MPa</span></div></div>
+<div class="ctl"><label for="tUts" data-ar="أقصى إجهاد شدّ UTS" data-en="Ultimate tensile strength">أقصى إجهاد شدّ UTS</label><div class="row"><input type="number" id="tUts" value="510" min="1" max="6000" step="5"><span class="unit">MPa</span></div></div>
+<div class="ctl"><label for="tEf" data-ar="انفعال الكسر εf" data-en="Fracture strain εf">انفعال الكسر εf</label><div class="row"><input type="number" id="tEf" value="22" min="0.2" max="90" step="0.5"><span class="unit">%</span></div></div>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div><canvas class="plot" id="ssChart" width="640" height="420" role="img" aria-label="Stress strain chart"></canvas>
+<p class="figcap" id="ssCap"></p></div>
+<div>
+<div class="results"><table><tbody id="tensileTable"></tbody></table></div>
+<div class="warnbox" id="tensileWarn" role="status"></div>
+</div>
+</div>
+<h3 data-ar="استيراد منحنى CSV حقيقي" data-en="Import a real curve CSV">استيراد منحنى CSV حقيقي</h3>
+<p class="lead" data-ar="الصق أو اختر ملفاً بأعمدة strain,stress (الانفعال كسر عشري مثل 0.002 والإجهاد MPa؛ ترويسة اختيارية؛ حد 5000 صف). تُرفض القيم غير العددية والانفعال غير المتزايد برسائل واضحة، وتبقى بياناتك على جهازك." data-en="Paste or choose a file with strain,stress columns (strain as a decimal fraction like 0.002, stress in MPa; optional header; 5000-row limit). Non-numeric values and non-increasing strain are rejected with clear messages, and your data stays on your device.">الصق أو اختر ملفاً بأعمدة strain,stress (الانفعال كسر عشري مثل 0.002 والإجهاد MPa؛ ترويسة اختيارية؛ حد 5000 صف). تُرفض القيم غير العددية والانفعال غير المتزايد برسائل واضحة، وتبقى بياناتك على جهازك.</p>
+<label class="sr" for="tensileCsv">strain,stress CSV</label>
+<textarea id="tensileCsv" spellcheck="false" placeholder="strain,stress&#10;0,0&#10;0.001,200&#10;0.002,390"></textarea>
+<div class="btnrow">
+<button type="button" class="act primary" id="tensileImport" data-ar="تحليل CSV المستورد" data-en="Analyse imported CSV">تحليل CSV المستورد</button>
+<span class="filewrap"><input type="file" id="tensileFile" accept=".csv,text/csv,text/plain"><label class="btn" for="tensileFile" data-ar="اختيار ملف CSV" data-en="Choose CSV file">اختيار ملف CSV</label></span>
+<button type="button" class="act" id="tensileSample" data-ar="عيّنة اصطناعية موسومة" data-en="Labelled synthetic sample">عيّنة اصطناعية موسومة</button>
+<button type="button" class="act" id="tensileModel" data-ar="العودة لنموذج المادة" data-en="Back to material model">العودة لنموذج المادة</button>
+</div>
+<div class="warnbox" id="tensileCsvMsg" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="mohr">
+<h2 data-ar="2 · دائرة مور والإجهادات الرئيسية" data-en="2 · Mohr's circle &amp; principal stresses">2 · دائرة مور والإجهادات الرئيسية</h2>
+<p class="lead" data-ar="أدخل حالة إجهاد مستوية σx وσy وτxy: تُحسب الإجهادات الرئيسية والقص الأقصى والزاوية الرئيسية ومعيارا von Mises وTresca وعامل الأمان مقابل خضوع تختاره، مع عنصر مدوّر ودائرة مور تفاعلية ومنحنى الإجهاد مقابل θ." data-en="Enter a plane-stress state σx, σy, τxy: principal stresses, maximum shear, principal angle, von Mises and Tresca criteria and the safety factor against your chosen yield are computed, with a rotated element, an interactive Mohr circle and stress-versus-θ curves.">أدخل حالة إجهاد مستوية σx وσy وτxy: تُحسب الإجهادات الرئيسية والقص الأقصى والزاوية الرئيسية ومعيارا von Mises وTresca وعامل الأمان مقابل خضوع تختاره، مع عنصر مدوّر ودائرة مور تفاعلية ومنحنى الإجهاد مقابل θ.</p>
+<div class="card">
+<div class="controls">
+<div class="ctl"><label for="mSx">σx</label><div class="row"><input type="number" id="mSx" value="120" min="-5000" max="5000" step="5"><span class="unit">MPa</span></div></div>
+<div class="ctl"><label for="mSy">σy</label><div class="row"><input type="number" id="mSy" value="40" min="-5000" max="5000" step="5"><span class="unit">MPa</span></div></div>
+<div class="ctl"><label for="mTxy">τxy</label><div class="row"><input type="number" id="mTxy" value="-50" min="-5000" max="5000" step="5"><span class="unit">MPa</span></div></div>
+<div class="ctl"><label for="mYield" data-ar="إجهاد الخضوع للمقارنة" data-en="Yield strength for comparison">إجهاد الخضوع للمقارنة</label><div class="row"><input type="number" id="mYield" value="350" min="1" max="6000" step="5"><span class="unit">MPa</span></div></div>
+<div class="ctl"><label for="mTheta" data-ar="زاوية العنصر θ" data-en="Element angle θ">زاوية العنصر θ</label><div class="row"><input type="number" id="mTheta" value="25" min="-180" max="180" step="1"><span class="unit">°</span></div></div>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div><canvas class="plot" id="mohrChart" width="640" height="420" role="img" aria-label="Mohr circle"></canvas><p class="figcap" id="mohrCap"></p></div>
+<div><canvas class="plot" id="thetaChart" width="640" height="420" role="img" aria-label="Stress versus theta"></canvas><p class="figcap" id="thetaCap"></p></div>
+</div>
+<div class="results"><table><tbody id="mohrTable"></tbody></table></div>
+<div class="warnbox" id="mohrWarn" role="status"></div>
+</div>
+</section>
+
+<section id="beam">
+<h2 data-ar="3 · انحناء العوارض" data-en="3 · Beam bending">3 · انحناء العوارض</h2>
+<p class="lead" data-ar="مسند بسيط أو كابولي، حمل نقطي أو موزع منتظم: ردود أفعال ومخططا قصّ وعزم تحليليان، إجهاد انحناء أقصى Mc/I لمقطع مستطيل أو دائري بعزم قصور دقيق، انحراف أقصى بالصيغ التحليلية، وعامل أمان." data-en="Simply supported or cantilever, point load or uniform load: reactions and analytic shear/moment diagrams, maximum bending stress Mc/I for a rectangular or circular section with exact moment of inertia, maximum deflection from analytic formulas, and a safety factor.">مسند بسيط أو كابولي، حمل نقطي أو موزع منتظم: ردود أفعال ومخططا قصّ وعزم تحليليان، إجهاد انحناء أقصى Mc/I لمقطع مستطيل أو دائري بعزم قصور دقيق، انحراف أقصى بالصيغ التحليلية، وعامل أمان.</p>
+<div class="card">
+<div class="controls">
+<div class="ctl"><label for="bType" data-ar="حالة العارضة والحمل" data-en="Beam &amp; load case">حالة العارضة والحمل</label>
+<select id="bType">
+<option value="ssP" data-ar="مسند بسيط + حمل نقطي وسطي" data-en="Simply supported + central point load">مسند بسيط + حمل نقطي وسطي</option>
+<option value="ssW" data-ar="مسند بسيط + حمل موزع منتظم" data-en="Simply supported + uniform load">مسند بسيط + حمل موزع منتظم</option>
+<option value="cantP" data-ar="كابولي + حمل نقطي طرفي" data-en="Cantilever + end point load">كابولي + حمل نقطي طرفي</option>
+<option value="cantW" data-ar="كابولي + حمل موزع منتظم" data-en="Cantilever + uniform load">كابولي + حمل موزع منتظم</option>
+</select></div>
+<div class="ctl"><label for="bL" data-ar="طول البحر L" data-en="Span length L">طول البحر L</label><div class="row"><input type="number" id="bL" value="4" min="0.05" max="200" step="0.1"><span class="unit">m</span></div></div>
+<div class="ctl"><label for="bLoad" id="bLoadLabel">P</label><div class="row"><input type="number" id="bLoad" value="20" min="0" max="100000" step="1"><span class="unit" id="bLoadUnit">kN</span></div></div>
+<div class="ctl"><label for="bSection" data-ar="المقطع العرضي" data-en="Cross-section">المقطع العرضي</label>
+<select id="bSection">
+<option value="rect" data-ar="مستطيل b × h" data-en="Rectangle b × h">مستطيل b × h</option>
+<option value="circ" data-ar="دائري مصمت d" data-en="Solid circle d">دائري مصمت d</option>
+</select></div>
+<div class="ctl"><label for="bB" data-ar="العرض b / القطر d" data-en="Width b / diameter d">العرض b / القطر d</label><div class="row"><input type="number" id="bB" value="100" min="1" max="5000" step="5"><span class="unit">mm</span></div></div>
+<div class="ctl"><label for="bH" data-ar="الارتفاع h (للمستطيل)" data-en="Height h (rectangle)">الارتفاع h (للمستطيل)</label><div class="row"><input type="number" id="bH" value="200" min="1" max="5000" step="5"><span class="unit">mm</span></div></div>
+<div class="ctl"><label for="bE" data-ar="معامل يونغ E" data-en="Young's modulus E">معامل يونغ E</label><div class="row"><input type="number" id="bE" value="200" min="1" max="2000" step="1"><span class="unit">GPa</span></div></div>
+<div class="ctl"><label for="bYield" data-ar="إجهاد الخضوع" data-en="Yield strength">إجهاد الخضوع</label><div class="row"><input type="number" id="bYield" value="350" min="1" max="6000" step="5"><span class="unit">MPa</span></div></div>
+</div>
+<div style="margin-top:16px"><canvas class="plot" id="beamChart" width="960" height="460" role="img" aria-label="Shear and moment diagrams"></canvas><p class="figcap" id="beamCap"></p></div>
+<div class="results"><table><tbody id="beamTable"></tbody></table></div>
+<div class="warnbox" id="beamWarn" role="status"></div>
+</div>
+</section>
+
+<section id="torsion">
+<h2 data-ar="4 · التواء الأعمدة" data-en="4 · Shaft torsion">4 · التواء الأعمدة</h2>
+<p class="lead" data-ar="عمود دائري مصمت أو مجوّف تحت عزم: عزم قصور قطبي J دقيق، إجهاد قصّ أقصى، زاوية التواء، قدرة من السرعة، وعامل أمان بمعيار von Mises." data-en="A solid or hollow circular shaft under torque: exact polar moment J, maximum shear stress, angle of twist, power from speed, and a von Mises safety factor.">عمود دائري مصمت أو مجوّف تحت عزم: عزم قصور قطبي J دقيق، إجهاد قصّ أقصى، زاوية التواء، قدرة من السرعة، وعامل أمان بمعيار von Mises.</p>
+<div class="card">
+<div class="controls">
+<div class="ctl"><label for="sT" data-ar="العزم T" data-en="Torque T">العزم T</label><div class="row"><input type="number" id="sT" value="1200" min="0" max="1e7" step="50"><span class="unit">N·m</span></div></div>
+<div class="ctl"><label for="sL" data-ar="طول العمود L" data-en="Shaft length L">طول العمود L</label><div class="row"><input type="number" id="sL" value="1.5" min="0.01" max="100" step="0.1"><span class="unit">m</span></div></div>
+<div class="ctl"><label for="sD" data-ar="القطر الخارجي D" data-en="Outer diameter D">القطر الخارجي D</label><div class="row"><input type="number" id="sD" value="60" min="1" max="5000" step="1"><span class="unit">mm</span></div></div>
+<div class="ctl"><label for="sDi" data-ar="القطر الداخلي d (0 = مصمت)" data-en="Inner diameter d (0 = solid)">القطر الداخلي d (0 = مصمت)</label><div class="row"><input type="number" id="sDi" value="0" min="0" max="4999" step="1"><span class="unit">mm</span></div></div>
+<div class="ctl"><label for="sG" data-ar="معامل القصّ G" data-en="Shear modulus G">معامل القصّ G</label><div class="row"><input type="number" id="sG" value="79" min="1" max="1000" step="1"><span class="unit">GPa</span></div></div>
+<div class="ctl"><label for="sRpm" data-ar="السرعة" data-en="Speed">السرعة</label><div class="row"><input type="number" id="sRpm" value="1450" min="0" max="200000" step="10"><span class="unit">rpm</span></div></div>
+<div class="ctl"><label for="sYield" data-ar="إجهاد الخضوع" data-en="Yield strength">إجهاد الخضوع</label><div class="row"><input type="number" id="sYield" value="350" min="1" max="6000" step="5"><span class="unit">MPa</span></div></div>
+</div>
+<div class="results"><table><tbody id="torsionTable"></tbody></table></div>
+<div class="warnbox" id="torsionWarn" role="status"></div>
+</div>
+</section>
+
+<section id="fatigue">
+<h2 data-ar="5 · الكلال: S–N وGoodman وMiner" data-en="5 · Fatigue: S–N, Goodman &amp; Miner">5 · الكلال: S–N وGoodman وMiner</h2>
+<p class="lead" data-ar="منحنى S–N بنموذج Basquin موسوم من Sut وعوامل Marin مبسطة موسومة (سطح وحجم فقط)، تصحيح Goodman للإجهاد المتوسط، وعمر عند سعة إجهاد، وضرر Miner التراكمي لكتل أحمال قابلة للتحرير أو استيراد CSV. تقديرات الكلال تقريبية بطبيعتها — ليست تصميماً معتمداً." data-en="An S–N curve from a labelled Basquin model using Sut and simplified labelled Marin factors (surface and size only), Goodman mean-stress correction, life at a stress amplitude, and cumulative Miner damage for editable load blocks or CSV import. Fatigue estimates are inherently approximate — not a certified design.">منحنى S–N بنموذج Basquin موسوم من Sut وعوامل Marin مبسطة موسومة (سطح وحجم فقط)، تصحيح Goodman للإجهاد المتوسط، وعمر عند سعة إجهاد، وضرر Miner التراكمي لكتل أحمال قابلة للتحرير أو استيراد CSV. تقديرات الكلال تقريبية بطبيعتها — ليست تصميماً معتمداً.</p>
+<div class="card">
+<div class="controls">
+<div class="ctl"><label for="fSut" data-ar="أقصى إجهاد شدّ Sut" data-en="Ultimate strength Sut">أقصى إجهاد شدّ Sut</label><div class="row"><input type="number" id="fSut" value="510" min="50" max="6000" step="5"><span class="unit">MPa</span></div></div>
+<div class="ctl"><label for="fKa" data-ar="عامل السطح ka (Marin مبسط)" data-en="Surface factor ka (simplified Marin)">عامل السطح ka (Marin مبسط)</label>
+<select id="fKa">
+<option value="1" data-ar="مصقول مخبرياً ka=1.00" data-en="Polished specimen ka=1.00">مصقول مخبرياً ka=1.00</option>
+<option value="0.9" data-ar="مشغول آلياً ka=0.90" data-en="Machined ka=0.90">مشغول آلياً ka=0.90</option>
+<option value="0.8" selected data-ar="مدرفل على الساخن ka=0.80" data-en="Hot-rolled ka=0.80">مدرفل على الساخن ka=0.80</option>
+<option value="0.65" data-ar="مطروق/خشن ka=0.65" data-en="Forged/rough ka=0.65">مطروق/خشن ka=0.65</option>
+</select></div>
+<div class="ctl"><label for="fKb" data-ar="عامل الحجم kb (0–1)" data-en="Size factor kb (0–1)">عامل الحجم kb (0–1)</label><div class="row"><input type="number" id="fKb" value="0.9" min="0.1" max="1" step="0.01"><span class="unit">—</span></div></div>
+<div class="ctl"><label for="fSa" data-ar="سعة الإجهاد Sa" data-en="Stress amplitude Sa">سعة الإجهاد Sa</label><div class="row"><input type="number" id="fSa" value="150" min="0" max="6000" step="5"><span class="unit">MPa</span></div></div>
+<div class="ctl"><label for="fSm" data-ar="الإجهاد المتوسط Sm" data-en="Mean stress Sm">الإجهاد المتوسط Sm</label><div class="row"><input type="number" id="fSm" value="60" min="-6000" max="6000" step="5"><span class="unit">MPa</span></div></div>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div><canvas class="plot" id="snChart" width="640" height="420" role="img" aria-label="S N curve"></canvas><p class="figcap" id="snCap"></p></div>
+<div>
+<div class="results"><table><tbody id="fatigueTable"></tbody></table></div>
+<div class="warnbox" id="fatigueWarn" role="status"></div>
+</div>
+</div>
+<h3 data-ar="كتل أحمال Miner (Sa,Sm,n لكل سطر)" data-en="Miner load blocks (Sa,Sm,n per line)">كتل أحمال Miner (Sa,Sm,n لكل سطر)</h3>
+<p class="lead" data-ar="كل سطر: سعة الإجهاد MPa، الإجهاد المتوسط MPa، عدد الدورات n. عدّلها مباشرة أو استورد CSV بنفس الأعمدة (ترويسة اختيارية، حد 200 كتلة). الضرر D=Σ n/N؛ الفشل المتوقع عند D≥1 تقريبياً." data-en="Each line: stress amplitude MPa, mean stress MPa, cycles n. Edit directly or import a CSV with the same columns (optional header, 200-block limit). Damage D=Σ n/N; failure is expected near D≥1, approximately.">كل سطر: سعة الإجهاد MPa، الإجهاد المتوسط MPa، عدد الدورات n. عدّلها مباشرة أو استورد CSV بنفس الأعمدة (ترويسة اختيارية، حد 200 كتلة). الضرر D=Σ n/N؛ الفشل المتوقع عند D≥1 تقريبياً.</p>
+<label class="sr" for="minerText">Sa,Sm,n</label>
+<textarea id="minerText" spellcheck="false">180,40,20000
+150,60,120000
+120,20,500000</textarea>
+<div class="btnrow">
+<button type="button" class="act primary" id="minerApply" data-ar="حساب ضرر Miner" data-en="Compute Miner damage">حساب ضرر Miner</button>
+<span class="filewrap"><input type="file" id="minerFile" accept=".csv,text/csv,text/plain"><label class="btn" for="minerFile" data-ar="استيراد كتل CSV" data-en="Import blocks CSV">استيراد كتل CSV</label></span>
+</div>
+<div class="results"><table><thead><tr><th data-ar="الكتلة" data-en="Block">الكتلة</th><th>Sa (MPa)</th><th>Sm (MPa)</th><th>n</th><th data-ar="Sa المكافئة (Goodman)" data-en="Equivalent Sa (Goodman)">Sa المكافئة (Goodman)</th><th data-ar="العمر N" data-en="Life N">العمر N</th><th data-ar="الضرر n/N" data-en="Damage n/N">الضرر n/N</th></tr></thead><tbody id="minerTable"></tbody></table></div>
+<div class="warnbox" id="minerMsg" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="materials">
+<h2 data-ar="6 · اختيار المواد ومخطط Ashby" data-en="6 · Materials selection &amp; Ashby chart">6 · اختيار المواد ومخطط Ashby</h2>
+<p class="lead" data-ar="جدول مواد بقيم نموذجية موسومة (E وكثافة وخضوع وUTS)، جساءة ومقاومة نوعيتان، مخطط تشتت E مقابل الكثافة، ترتيب وفلترة، واستيراد مواد CSV خاصة بك. القيم النموذجية للتعليم والمقارنة الأولية فقط — تحقق دائماً من ورقة بيانات المورّد." data-en="A materials table with labelled typical values (E, density, yield, UTS), specific stiffness and strength, an E-versus-density scatter chart, sorting and filtering, and import of your own materials CSV. Typical values are for teaching and first-pass comparison only — always verify against the supplier datasheet.">جدول مواد بقيم نموذجية موسومة (E وكثافة وخضوع وUTS)، جساءة ومقاومة نوعيتان، مخطط تشتت E مقابل الكثافة، ترتيب وفلترة، واستيراد مواد CSV خاصة بك. القيم النموذجية للتعليم والمقارنة الأولية فقط — تحقق دائماً من ورقة بيانات المورّد.</p>
+<div class="card">
+<div class="controls">
+<div class="ctl"><label for="matSort" data-ar="الترتيب حسب" data-en="Sort by">الترتيب حسب</label>
+<select id="matSort">
+<option value="specE" data-ar="الجساءة النوعية E/ρ (تنازلي)" data-en="Specific stiffness E/ρ (desc)">الجساءة النوعية E/ρ (تنازلي)</option>
+<option value="specY" data-ar="المقاومة النوعية σy/ρ (تنازلي)" data-en="Specific strength σy/ρ (desc)">المقاومة النوعية σy/ρ (تنازلي)</option>
+<option value="E" data-ar="معامل يونغ E (تنازلي)" data-en="Young's modulus E (desc)">معامل يونغ E (تنازلي)</option>
+<option value="rho" data-ar="الكثافة ρ (تصاعدي)" data-en="Density ρ (asc)">الكثافة ρ (تصاعدي)</option>
+<option value="yield" data-ar="الخضوع σy (تنازلي)" data-en="Yield σy (desc)">الخضوع σy (تنازلي)</option>
+</select></div>
+<div class="ctl"><label for="matMinE" data-ar="أدنى E للفلترة (0 = الكل)" data-en="Minimum E filter (0 = all)">أدنى E للفلترة (0 = الكل)</label><div class="row"><input type="number" id="matMinE" value="0" min="0" max="2000" step="5"><span class="unit">GPa</span></div></div>
+<div class="ctl"><label for="matMaxRho" data-ar="أقصى كثافة (0 = الكل)" data-en="Maximum density (0 = all)">أقصى كثافة (0 = الكل)</label><div class="row"><input type="number" id="matMaxRho" value="0" min="0" max="30000" step="100"><span class="unit">kg/m³</span></div></div>
+</div>
+<div style="margin-top:16px"><canvas class="plot" id="ashbyChart" width="960" height="440" role="img" aria-label="Ashby chart E versus density"></canvas><p class="figcap" id="ashbyCap"></p></div>
+<div class="results"><table><thead><tr>
+<th data-ar="المادة (قيم نموذجية)" data-en="Material (typical values)">المادة (قيم نموذجية)</th><th>E (GPa)</th><th>ρ (kg/m³)</th><th>σy (MPa)</th><th>UTS (MPa)</th><th>E/ρ (GPa/(Mg/m³))</th><th>σy/ρ (MPa/(Mg/m³))</th>
+</tr></thead><tbody id="matTable"></tbody></table></div>
+<h3 data-ar="استيراد مواد CSV" data-en="Import materials CSV">استيراد مواد CSV</h3>
+<p class="lead" data-ar="أعمدة: name,E_GPa,density,yield_MPa,uts_MPa (ترويسة اختيارية، حد 200 مادة). تُضاف موادك موسومة «مستوردة» وتبقى على جهازك." data-en="Columns: name,E_GPa,density,yield_MPa,uts_MPa (optional header, 200-material limit). Your materials are added labelled “imported” and stay on your device.">أعمدة: name,E_GPa,density,yield_MPa,uts_MPa (ترويسة اختيارية، حد 200 مادة). تُضاف موادك موسومة «مستوردة» وتبقى على جهازك.</p>
+<label class="sr" for="matCsv">name,E_GPa,density,yield_MPa,uts_MPa</label>
+<textarea id="matCsv" spellcheck="false" placeholder="name,E_GPa,density,yield_MPa,uts_MPa&#10;My alloy,120,4500,800,950"></textarea>
+<div class="btnrow">
+<button type="button" class="act primary" id="matImport" data-ar="استيراد المواد" data-en="Import materials">استيراد المواد</button>
+<span class="filewrap"><input type="file" id="matFile" accept=".csv,text/csv,text/plain"><label class="btn" for="matFile" data-ar="اختيار ملف CSV" data-en="Choose CSV file">اختيار ملف CSV</label></span>
+</div>
+<div class="warnbox" id="matMsg" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="theory">
+<h2 data-ar="المعادلات والمراجع وحدود النموذج" data-en="Equations, references &amp; model limits">المعادلات والمراجع وحدود النموذج</h2>
+<div class="card">
+<div class="eq">Tensile:  σ = E·ε (elastic) · offset yield: σ = E·(ε − 0.002) ∩ curve
+          Ur = ∫σ dε to yield · Ut = ∫σ dε to fracture (trapezoidal) [MJ/m³]
+Mohr:     σ1,2 = (σx+σy)/2 ± √(((σx−σy)/2)² + τxy²) · τmax = √(((σx−σy)/2)² + τxy²)
+          θp = ½·atan2(2τxy, σx−σy) · σvm = √(σx² − σxσy + σy² + 3τxy²) · Tresca = max(|σ1−σ2|,|σ1|,|σ2|)
+Beam:     σmax = |M|max·c/I · Irect = b·h³/12 · Icirc = π·d⁴/64
+          SS+P: M=PL/4, δ=PL³/(48EI) · SS+w: M=wL²/8, δ=5wL⁴/(384EI)
+          Cant+P: M=PL, δ=PL³/(3EI) · Cant+w: M=wL²/2, δ=wL⁴/(8EI)
+Torsion:  J = π(D⁴−d⁴)/32 · τmax = T·(D/2)/J · φ = T·L/(G·J) · P = T·ω
+Fatigue:  Se′ ≈ 0.5·Sut (≤700 MPa) · Se = ka·kb·Se′ (simplified Marin, labelled)
+          Basquin: Sf = a·N^b, a=(0.9Sut)²/Se, b=−⅓·log10(0.9Sut/Se)
+          Goodman: Sa,eq = Sa/(1 − Sm/Sut) · Miner: D = Σ nᵢ/Nᵢ
+Ashby:    specific stiffness = E/ρ · specific strength = σy/ρ</div>
+<div id="limitsBox" style="margin-top:14px"></div>
+<p class="lead" style="margin-top:12px" data-ar="المراجع: Callister &amp; Rethwisch, Materials Science and Engineering · Hibbeler, Mechanics of Materials · Shigley’s Mechanical Engineering Design (الكلال وعوامل Marin) · Ashby, Materials Selection in Mechanical Design. التفاصيل في docs/SCIENTIFIC_REFERENCES.md داخل المستودع." data-en="References: Callister &amp; Rethwisch, Materials Science and Engineering · Hibbeler, Mechanics of Materials · Shigley's Mechanical Engineering Design (fatigue &amp; Marin factors) · Ashby, Materials Selection in Mechanical Design. Details in docs/SCIENTIFIC_REFERENCES.md in the repository.">المراجع: Callister &amp; Rethwisch, Materials Science and Engineering · Hibbeler, Mechanics of Materials · Shigley's Mechanical Engineering Design (الكلال وعوامل Marin) · Ashby, Materials Selection in Mechanical Design. التفاصيل في docs/SCIENTIFIC_REFERENCES.md داخل المستودع.</p>
+</div>
+</section>
+
+<section id="events">
+<h2 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h2>
+<div class="card"><ul id="eventLog"></ul></div>
+</section>
+
+<footer>
+<div class="card">
+<p><strong data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</strong> · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 15</p>
+<p><span data-ar="تواصل:" data-en="Contact:">تواصل:</span>
+<a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> ·
+<a href="tel:+17633422732" dir="ltr">+17633422732</a> ·
+<a href="tel:+447576061496" dir="ltr">+447576061496</a></p>
+<p><a href="https://murtaza-omr.github.io/lab-materials-mechanics/" data-ar="المعاينة الحية" data-en="Live preview">المعاينة الحية</a> ·
+<a href="https://github.com/Murtaza-omr/lab-materials-mechanics" data-ar="المستودع" data-en="Repository">المستودع</a> ·
+<a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة للمختبرات" data-en="Unified labs platform">المنصة الموحدة للمختبرات</a> ·
+<a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a></p>
+</div>
+</footer>
+</div>
+
+<button type="button" id="sabBtn" aria-label="صابونة AI" aria-haspopup="dialog" aria-expanded="false" aria-controls="sabPanel">
+<span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span>
+</button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI">
+<div id="sabHead"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button type="button" id="sabClose" aria-label="Close">×</button></div>
+<div id="sabMsgs" aria-live="polite"></div>
+<div id="sabQuick"></div>
+<form id="sabForm">
+<label class="sr" for="sabInput" data-ar="اسأل صابونة" data-en="Ask Sabouna">اسأل صابونة</label>
+<input id="sabInput" type="text" autocomplete="off" maxlength="600">
+<button type="submit" class="act primary" data-ar="إرسال" data-en="Send">إرسال</button>
+</form>
+</div>
+<script>
+"use strict";
+/* LAB 15 — Materials Science & Mechanics of Materials Lab
+   Developer: MURTAZA · المطور مرتضى / Developer Mortada
+   All numbers computed live; typical values & teaching models labelled. */
+const $=id=>document.getElementById(id);
+let lang=(new URLSearchParams(location.search).get("lang")==="en")?"en":"ar";
+const isAr=()=>lang==="ar";
+function fin(x){return typeof x==="number"&&isFinite(x);}
+function fmt(x,d){if(!fin(x))return "—";const a=Math.abs(x);
+ if(a!==0&&(a>=1e7||a<1e-3))return x.toExponential(3);
+ return x.toLocaleString("en-US",{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});}
+function fmtInt(x){if(!fin(x))return "—";if(Math.abs(x)>=1e12)return x.toExponential(3);return Math.round(x).toLocaleString("en-US");}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function clampNum(el,def,min,max){let v=parseFloat(el.value);if(!fin(v))v=def;v=Math.min(max,Math.max(min,v));return v;}
+const events=[];
+function logEvent(ar,en){const t=new Date();const hh=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+":"+String(t.getSeconds()).padStart(2,"0");
+ events.unshift({hh,ar,en});if(events.length>40)events.pop();renderEvents();}
+function renderEvents(){$("eventLog").innerHTML=events.map(e=>"<li><b>"+e.hh+"</b> "+esc(isAr()?e.ar:e.en)+"</li>").join("")||"<li>—</li>";}
+
+/* ---------- CSV parsing (quoted fields, CRLF) ---------- */
+function parseCSV(text){
+ const rows=[];let row=[],cell="",q=false;
+ const s=String(text||"").replace(/^\uFEFF/,"");
+ for(let i=0;i<s.length;i++){const c=s[i];
+  if(q){if(c==='"'){if(s[i+1]==='"'){cell+='"';i++;}else q=false;}else cell+=c;}
+  else if(c==='"'&&cell==="")q=true;
+  else if(c===","){row.push(cell);cell="";}
+  else if(c==="\n"||c==="\r"){if(c==="\r"&&s[i+1]==="\n")i++;row.push(cell);cell="";rows.push(row);row=[];}
+  else cell+=c;}
+ if(cell!==""||row.length){row.push(cell);rows.push(row);}
+ return rows.filter(r=>r.length>1||String(r[0]||"").trim()!=="");
+}
+function numCell(c){const t=String(c==null?"":c).trim();if(t==="")return NaN;
+ if(!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(t))return NaN;return parseFloat(t);}
+function isHeaderRow(r){return r.some(c=>isNaN(numCell(c))&&String(c).trim()!=="");}
+
+/* ---------- Materials (labelled typical values) ---------- */
+const MATERIALS=[
+ {nameAr:"فولاذ إنشائي",nameEn:"Structural steel",E:200,rho:7850,yield:350,uts:510,src:"typical"},
+ {nameAr:"فولاذ مقاوم للصدأ 304",nameEn:"Stainless steel 304",E:193,rho:8000,yield:215,uts:505,src:"typical"},
+ {nameAr:"ألمنيوم 6061-T6",nameEn:"Aluminium 6061-T6",E:69,rho:2700,yield:276,uts:310,src:"typical"},
+ {nameAr:"ألمنيوم 7075-T6",nameEn:"Aluminium 7075-T6",E:72,rho:2810,yield:503,uts:572,src:"typical"},
+ {nameAr:"نحاس",nameEn:"Copper",E:117,rho:8960,yield:195,uts:320,src:"typical"},
+ {nameAr:"تيتانيوم Ti-6Al-4V",nameEn:"Titanium Ti-6Al-4V",E:114,rho:4430,yield:880,uts:950,src:"typical"},
+ {nameAr:"مغنيسيوم AZ31",nameEn:"Magnesium AZ31",E:45,rho:1770,yield:200,uts:290,src:"typical"},
+ {nameAr:"نيكل",nameEn:"Nickel",E:200,rho:8900,yield:310,uts:620,src:"typical"},
+ {nameAr:"زجاج صودا-جير (قصف، بلا خضوع)",nameEn:"Soda-lime glass (brittle, no yield)",E:70,rho:2500,yield:50,uts:50,src:"typical"},
+ {nameAr:"بوليمر ABS",nameEn:"ABS polymer",E:2.3,rho:1050,yield:40,uts:45,src:"typical"}
+];
+let importedMaterials=[];
+const PRESETS={steel:{E:200,sy:350,uts:510,ef:22},alu:{E:69,sy:276,uts:310,ef:12},
+ copper:{E:117,sy:195,uts:320,ef:35},ti:{E:114,sy:880,uts:950,ef:14}};
+
+/* ---------- Tensile model + analysis ---------- */
+function modelCurve(E_GPa,sy,uts,efPct){
+ const E=E_GPa*1000,ef=efPct/100,ey=sy/E;
+ if(ey>=ef){const pts=[];for(let i=0;i<=40;i++){const e=ef*i/40;pts.push({e,s:E*e});}return pts;}
+ let eu=Math.max(ey*1.2,0.6*ef);if(eu>=ef)eu=ey+(ef-ey)*0.6;
+ const sf=0.8*uts,pts=[];
+ function seg(e0,e1,n,f){for(let i=0;i<=n;i++){const e=e0+(e1-e0)*i/n;
+  if(pts.length&&e<=pts[pts.length-1].e)continue;pts.push({e,s:f(e)});}}
+ seg(0,ey,40,e=>E*e);
+ seg(ey,eu,120,e=>sy+(uts-sy)*(e-ey)/(eu-ey));
+ seg(eu,ef,80,e=>uts+(sf-uts)*(e-eu)/(ef-eu));
+ return pts;
+}
+function trapz(pts,eMax){
+ let area=0;
+ for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];
+  if(eMax!=null&&b.e>eMax){if(eMax>a.e){const sAt=a.s+(b.s-a.s)*(eMax-a.e)/(b.e-a.e);area+=(eMax-a.e)*(a.s+sAt)/2;}break;}
+  area+=(b.e-a.e)*(a.s+b.s)/2;}
+ return area; /* MPa = MJ/m^3 */
+}
+function analyzeCurve(pts){
+ /* pts: [{e,s}] strain fraction, stress MPa, strictly increasing e */
+ let uts=-Infinity,utsIdx=0;
+ pts.forEach((p,i)=>{if(p.s>uts){uts=p.s;utsIdx=i;}});
+ /* Young's modulus: regression through origin-ish (with intercept) on initial
+    points with stress <= 25% UTS (at least 3, at most first 40% of points) */
+ const rising=pts.slice(0,utsIdx+1);
+ /* Initial elastic portion: contiguous from the start while stress stays
+    <=50% UTS and the secant slope has not dropped below 85% of the first
+    segment slope (stops before plastic/hardening points). */
+ let init=[rising[0]];let firstSlope=null;
+ for(let i=1;i<rising.length;i++){const a=rising[i-1],b=rising[i];
+  if(b.s>0.5*uts)break;
+  const slope=(b.e>a.e)?(b.s-a.s)/(b.e-a.e):NaN;
+  if(firstSlope===null&&fin(slope)&&slope>0)firstSlope=slope;
+  else if(firstSlope!==null&&(!fin(slope)||slope<0.85*firstSlope))break;
+  init.push(b);}
+ if(init.length<2)init=rising.slice(0,Math.min(rising.length,2));
+ let E=NaN,R2=NaN;
+ if(init.length>=2){
+  const n=init.length;let sx=0,sy2=0,sxx=0,sxy=0;
+  init.forEach(p=>{sx+=p.e;sy2+=p.s;sxx+=p.e*p.e;sxy+=p.e*p.s;});
+  const den=n*sxx-sx*sx;
+  if(Math.abs(den)>1e-18){E=(n*sxy-sx*sy2)/den;const b=(sy2-E*sx)/n;
+   const mean=sy2/n;let ssT=0,ssR=0;
+   init.forEach(p=>{ssT+=(p.s-mean)*(p.s-mean);const r=p.s-(E*p.e+b);ssR+=r*r;});
+   R2=ssT>0?1-ssR/ssT:NaN;}
+ }
+ /* 0.2% offset yield: intersection of curve with E*(e-0.002) */
+ let yieldOff=null;
+ if(fin(E)&&E>0){
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];
+   const da=a.s-E*(a.e-0.002),db=b.s-E*(b.e-0.002);
+   if(da>0&&db<=0){const t=da/(da-db);const e=a.e+t*(b.e-a.e);
+    yieldOff={e,s:a.s+t*(b.s-a.s)};break;}}
+ }
+ const frac=pts[pts.length-1];
+ const toughness=trapz(pts,null);
+ const resilience=(yieldOff&&fin(E)&&E>0)?(yieldOff.s*yieldOff.s)/(2*E):null; /* elastic recovered energy σy²/2E */
+ return {E_GPa:fin(E)?E/1000:NaN,R2,yieldOff,uts,utsStrain:pts[utsIdx].e,
+  fracStress:frac.s,fracStrain:frac.e,toughness,resilience,
+  ductility:frac.e*100,initCount:init.length,points:pts.length};
+}
+
+/* ---------- Mohr / principal stresses ---------- */
+function mohrCalc(sx,sy,txy){
+ const avg=(sx+sy)/2,half=(sx-sy)/2,R=Math.hypot(half,txy);
+ const s1=avg+R,s2=avg-R;
+ const thetaP=0.5*Math.atan2(2*txy,sx-sy)*180/Math.PI;
+ const vm=Math.sqrt(Math.max(0,sx*sx-sx*sy+sy*sy+3*txy*txy));
+ const tresca=Math.max(Math.abs(s1-s2),Math.abs(s1),Math.abs(s2)); /* incl. out-of-plane σ3=0 */
+ return {avg,R,s1,s2,tauMax:R,thetaP,vm,tresca};
+}
+function stressAt(sx,sy,txy,thetaDeg){
+ const t=thetaDeg*Math.PI/180,avg=(sx+sy)/2,half=(sx-sy)/2;
+ return {sxT:avg+half*Math.cos(2*t)+txy*Math.sin(2*t),
+         syT:avg-half*Math.cos(2*t)-txy*Math.sin(2*t),
+         txyT:-half*Math.sin(2*t)+txy*Math.cos(2*t)};
+}
+
+/* ---------- Beam ---------- */
+function beamCalc(type,L,load,bmm,hmm,section,E_GPa,yieldMPa){
+ /* load: kN (point) or kN/m (uniform); lengths m; section mm */
+ const E=E_GPa*1e9;
+ let I,c;
+ if(section==="circ"){const d=bmm/1000;I=Math.PI*Math.pow(d,4)/64;c=d/2;}
+ else{const b=bmm/1000,h=hmm/1000;I=b*Math.pow(h,3)/12;c=h/2;}
+ let RA,RB,Mmax,Vmax,delta,totalLoad;
+ const P=load*1000,w=load*1000;
+ if(type==="ssP"){RA=P/2;RB=P/2;Vmax=P/2;Mmax=P*L/4;delta=P*Math.pow(L,3)/(48*E*I);totalLoad=P;}
+ else if(type==="ssW"){RA=w*L/2;RB=w*L/2;Vmax=w*L/2;Mmax=w*L*L/8;delta=5*w*Math.pow(L,4)/(384*E*I);totalLoad=w*L;}
+ else if(type==="cantP"){RA=P;RB=0;Vmax=P;Mmax=P*L;delta=P*Math.pow(L,3)/(3*E*I);totalLoad=P;}
+ else{RA=w*L;RB=0;Vmax=w*L;Mmax=w*L*L/2;delta=w*Math.pow(L,4)/(8*E*I);totalLoad=w*L;}
+ const sigma=I>0?Mmax*c/I/1e6:NaN; /* MPa */
+ return {RA:RA/1000,RB:RB/1000,Vmax:Vmax/1000,Mmax:Mmax/1000,I,c:c*1000,
+  sigma,deltaMm:delta*1000,sf:sigma>0?yieldMPa/sigma:Infinity,totalLoad:totalLoad/1000};
+}
+function beamVM(type,L,load,x){
+ const P=load*1000,w=load*1000;let V,M;
+ if(type==="ssP"){V=x<L/2?P/2:-P/2;M=(P/2)*Math.min(x,L-x);}
+ else if(type==="ssW"){V=w*(L/2-x);M=w*x*(L-x)/2;}
+ else if(type==="cantP"){V=P;M=-P*(L-x);}
+ else{V=w*(L-x);M=-w*(L-x)*(L-x)/2;}
+ return {V:V/1000,M:M/1000};
+}
+
+/* ---------- Torsion ---------- */
+function torsionCalc(T,L,Dmm,dmm,G_GPa,rpm,yieldMPa){
+ const D=Dmm/1000,d=dmm/1000,G=G_GPa*1e9;
+ const J=Math.PI*(Math.pow(D,4)-Math.pow(d,4))/32;
+ const tau=J>0?T*(D/2)/J/1e6:NaN;
+ const phi=J>0?T*L/(G*J):NaN;
+ const omega=2*Math.PI*rpm/60;
+ const powerKw=T*omega/1000;
+ const vm=Math.sqrt(3)*tau;
+ return {J,tau,phiDeg:phi*180/Math.PI,phiPerM:(phi/L)*180/Math.PI,powerKw,vm,
+  sf:vm>0?yieldMPa/vm:Infinity};
+}
+
+/* ---------- Fatigue ---------- */
+function fatigueModel(Sut,ka,kb){
+ const SePrime=Math.min(0.5*Sut,700);
+ const Se=ka*kb*SePrime;
+ const s1000=0.9*Sut;
+ let a=NaN,b=NaN;
+ if(Se>0&&s1000>Se){b=-(1/3)*Math.log10(s1000/Se);a=Math.pow(s1000,2)/Se;}
+ return {SePrime,Se,s1000,a,b};
+}
+function goodman(Sa,Sm,Sut){
+ if(Sm>=Sut)return {eq:Infinity,valid:false};
+ if(Sm<=0)return {eq:Sa,valid:true}; /* compressive mean: no penalty (labelled) */
+ return {eq:Sa/(1-Sm/Sut),valid:true};
+}
+function fatigueLife(model,SaEq){
+ if(!fin(model.a)||!fin(model.b))return NaN;
+ if(SaEq<=model.Se)return Infinity; /* below endurance limit in this model */
+ if(SaEq<=0)return Infinity;
+ return Math.pow(SaEq/model.a,1/model.b);
+}
+</script>
+<script>
+"use strict";
+/* ---------- Chart helper ---------- */
+function setupCanvas(cv){
+ const dpr=Math.min(window.devicePixelRatio||1,1.5);
+ if(!cv.dataset.w){cv.dataset.w=cv.width;cv.dataset.h=cv.height;}
+ const w=+cv.dataset.w,h=+cv.dataset.h;
+ cv.style.aspectRatio=w+"/"+h;
+ if(cv.dataset.dpr!=String(dpr)){cv.width=w*dpr;cv.height=h*dpr;cv.dataset.dpr=String(dpr);}
+ const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,w,h);
+ return {ctx,w,h};
+}
+function axes(ctx,w,h,pad,xmin,xmax,ymin,ymax,xlabel,ylabel){
+ ctx.strokeStyle="rgba(56,225,255,.35)";ctx.fillStyle="#9db8d8";ctx.lineWidth=1;
+ ctx.font=(w>700?"19px":"15px")+" system-ui";ctx.textAlign="center";
+ const X=v=>pad.l+(v-xmin)/(xmax-xmin)*(w-pad.l-pad.r);
+ const Y=v=>h-pad.b-(v-ymin)/(ymax-ymin)*(h-pad.t-pad.b);
+ for(let i=0;i<=4;i++){const xv=xmin+(xmax-xmin)*i/4,yv=ymin+(ymax-ymin)*i/4;
+  ctx.beginPath();ctx.moveTo(X(xv),pad.t);ctx.lineTo(X(xv),h-pad.b);ctx.strokeStyle="rgba(56,225,255,.12)";ctx.stroke();
+  ctx.beginPath();ctx.moveTo(pad.l,Y(yv));ctx.lineTo(w-pad.r,Y(yv));ctx.stroke();
+  const decX=(xmax-xmin)<0.01?4:(xmax-xmin)<0.1?3:(xmax-xmin)<2?2:0;
+  const decY=(ymax-ymin)<0.1?3:(ymax-ymin)<2?2:(ymax-ymin)<20?1:0;
+  ctx.textAlign=i===0?"left":(i===4?"right":"center");
+  ctx.fillText(fmt(xv,decX),X(xv),h-pad.b+20);ctx.textAlign="center";
+  ctx.textAlign="right";ctx.fillText(fmt(yv,decY),pad.l-6,Y(yv)+5);ctx.textAlign="center";}
+ if(ymin<0&&ymax>0){ctx.strokeStyle="rgba(234,244,255,.45)";ctx.beginPath();ctx.moveTo(pad.l,Y(0));ctx.lineTo(w-pad.r,Y(0));ctx.stroke();}
+ if(xmin<0&&xmax>0){ctx.strokeStyle="rgba(234,244,255,.45)";ctx.beginPath();ctx.moveTo(X(0),pad.t);ctx.lineTo(X(0),h-pad.b);ctx.stroke();}
+ ctx.fillStyle="#c9f6ff";if(xlabel)ctx.fillText(xlabel,(w+pad.l-pad.r)/2,h-6);
+ ctx.save();ctx.translate(14,(h+pad.t-pad.b)/2);ctx.rotate(-Math.PI/2);ctx.fillText(ylabel,0,0);ctx.restore();
+ return {X,Y};
+}
+function plotLine(ctx,pts,X,Y,color,width,dash,clip){
+ ctx.save();
+ if(clip){ctx.beginPath();ctx.rect(clip.l,clip.t,clip.w,clip.h);ctx.clip();}
+ ctx.strokeStyle=color;ctx.lineWidth=width||2.4;ctx.setLineDash(dash||[]);ctx.beginPath();
+ pts.forEach((p,i)=>{const x=X(p.x),y=Y(p.y);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+ ctx.stroke();ctx.setLineDash([]);ctx.restore();
+}
+function clipOf(w,h,pad){return {l:pad.l,t:pad.t,w:w-pad.l-pad.r,h:h-pad.t-pad.b};}
+function dot(ctx,x,y,color,label,dy){
+ ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,5,0,6.283);ctx.fill();
+ if(label){ctx.fillStyle="#eaf4ff";ctx.font="bold 15px system-ui";
+  const flip=x>ctx.canvas.dataset.w-170;
+  ctx.textAlign=flip?"right":"left";
+  ctx.fillText(label,flip?x-8:x+8,y+(dy==null?-8:dy));ctx.textAlign="left";}
+}
+
+/* ---------- State ---------- */
+let tensileSource="model"; /* model | csv | sample */
+let csvPoints=null;
+let minerBlocks=[{Sa:180,Sm:40,n:20000},{Sa:150,Sm:60,n:120000},{Sa:120,Sm:20,n:500000}];
+let R=null; /* last computed results */
+
+function readInputs(){
+ const o={};
+ o.tE=clampNum($("tE"),200,1,2000);o.tSy=clampNum($("tSy"),350,1,5000);
+ o.tUts=clampNum($("tUts"),510,1,6000);o.tEf=clampNum($("tEf"),22,0.2,90);
+ o.mSx=clampNum($("mSx"),120,-5000,5000);o.mSy=clampNum($("mSy"),40,-5000,5000);
+ o.mTxy=clampNum($("mTxy"),-50,-5000,5000);o.mYield=clampNum($("mYield"),350,1,6000);
+ o.mTheta=clampNum($("mTheta"),25,-180,180);
+ o.bType=$("bType").value;o.bL=clampNum($("bL"),4,0.05,200);
+ o.bLoad=clampNum($("bLoad"),20,0,100000);o.bSection=$("bSection").value;
+ o.bB=clampNum($("bB"),100,1,5000);o.bH=clampNum($("bH"),200,1,5000);
+ o.bE=clampNum($("bE"),200,1,2000);o.bYield=clampNum($("bYield"),350,1,6000);
+ o.sT=clampNum($("sT"),1200,0,1e7);o.sL=clampNum($("sL"),1.5,0.01,100);
+ o.sD=clampNum($("sD"),60,1,5000);o.sDi=clampNum($("sDi"),0,0,4999);
+ o.sG=clampNum($("sG"),79,1,1000);o.sRpm=clampNum($("sRpm"),1450,0,200000);
+ o.sYield=clampNum($("sYield"),350,1,6000);
+ o.fSut=clampNum($("fSut"),510,50,6000);o.fKa=parseFloat($("fKa").value)||0.8;
+ o.fKb=clampNum($("fKb"),0.9,0.1,1);o.fSa=clampNum($("fSa"),150,0,6000);
+ o.fSm=clampNum($("fSm"),60,-6000,6000);
+ return o;
+}
+function computeAll(o){
+ const pts=(tensileSource!=="model"&&csvPoints)?csvPoints:modelCurve(o.tE,o.tSy,Math.max(o.tUts,o.tSy),o.tEf);
+ const tens=analyzeCurve(pts);
+ const mohr=mohrCalc(o.mSx,o.mSy,o.mTxy);
+ const atTheta=stressAt(o.mSx,o.mSy,o.mTxy,o.mTheta);
+ const beam=beamCalc(o.bType,o.bL,o.bLoad,o.bB,o.bH,o.bSection,o.bE,o.bYield);
+ const tors=torsionCalc(o.sT,o.sL,o.sD,Math.min(o.sDi,Math.max(0,o.sD-0.001)),o.sG,o.sRpm,o.sYield);
+ tors.valid=o.sDi<o.sD;
+ if(!tors.valid){tors.J=NaN;tors.tau=NaN;tors.phiDeg=NaN;tors.phiPerM=NaN;tors.vm=NaN;tors.sf=NaN;}
+ const fm=fatigueModel(o.fSut,o.fKa,o.fKb);
+ const g=goodman(o.fSa,o.fSm,o.fSut);
+ const life=g.valid?fatigueLife(fm,g.eq):0;
+ const miner=minerBlocks.map(bl=>{const gg=goodman(bl.Sa,bl.Sm,o.fSut);
+  const N=gg.valid?fatigueLife(fm,gg.eq):0;
+  const dmg=N===Infinity?0:(N>0?bl.n/N:Infinity);
+  return {Sa:bl.Sa,Sm:bl.Sm,n:bl.n,eq:gg.eq,N,dmg,valid:gg.valid};});
+ const minerD=miner.reduce((a,m)=>a+m.dmg,0);
+ const mats=allMaterials();
+ const bestSpecE=mats.slice().sort((a,b)=>b.E/b.rho-a.E/a.rho)[0];
+ return {o,pts,tens,mohr,atTheta,beam,tors,fm,g,life,miner,minerD,bestSpecE};
+}
+function allMaterials(){return MATERIALS.concat(importedMaterials);}
+
+function row(ar,en,val,unit){return "<tr><th scope=\"row\">"+esc(isAr()?ar:en)+"</th><td class='v'>"+esc(val)+(unit?" "+esc(unit):"")+"</td></tr>";}
+function sfText(sf){if(sf===Infinity)return isAr()?"∞ (لا إجهاد)":"∞ (no stress)";return fmt(sf,2);}
+function warnHtml(list){return list.map(w=>"<div class='warn "+(w.cls||"")+"'>"+esc(w.t)+"</div>").join("");}
+
+function render(){
+ const o=readInputs();R=computeAll(o);
+ renderDashboard();renderTensile();renderMohr();renderBeam();renderTorsion();
+ renderFatigue();renderMaterials();renderLimits();
+}
+function renderDashboard(){
+ const {tens,mohr,beam,tors,fm,life,minerD}=R;
+ const kpis=[
+  {ar:"معامل يونغ E (شدّ)",en:"Young's modulus E (tensile)",v:fmt(tens.E_GPa,1),u:"GPa"},
+  {ar:"خضوع إزاحة 0.2%",en:"0.2% offset yield",v:tens.yieldOff?fmt(tens.yieldOff.s,0):"—",u:"MPa"},
+  {ar:"UTS من المنحنى",en:"Curve UTS",v:fmt(tens.uts,0),u:"MPa"},
+  {ar:"أفضل جساءة نوعية E/ρ",en:"Best specific stiffness E/ρ",v:fmt(R.bestSpecE.E*1000/R.bestSpecE.rho,1),u:"GPa/(Mg/m³)"},
+  {ar:"الإجهاد الرئيسي σ1",en:"Principal σ1",v:fmt(mohr.s1,1),u:"MPa"},
+  {ar:"von Mises",en:"von Mises",v:fmt(mohr.vm,1),u:"MPa",cls:mohr.vm>R.o.mYield?"bad":(mohr.vm>R.o.mYield/1.5?"warn":"")},
+  {ar:"أقصى عزم انحناء",en:"Max bending moment",v:fmt(beam.Mmax,2),u:"kN·m"},
+  {ar:"إجهاد انحناء أقصى",en:"Max bending stress",v:fmt(beam.sigma,1),u:"MPa",cls:beam.sf<1?"bad":(beam.sf<1.5?"warn":"")},
+  {ar:"انحراف العارضة الأقصى",en:"Max beam deflection",v:fmt(beam.deltaMm,2),u:"mm",cls:beam.deltaMm>R.o.bL*1000/250?"warn":""},
+  {ar:"إجهاد قصّ الالتواء",en:"Torsion shear stress",v:fmt(tors.tau,1),u:"MPa",cls:(!tors.valid||tors.sf<1)?"bad":(tors.sf<1.5?"warn":"")},
+  {ar:"حدّ التحمل Se (نموذج)",en:"Endurance limit Se (model)",v:fmt(fm.Se,0),u:"MPa"},
+  {ar:"ضرر Miner الكلي D",en:"Total Miner damage D",v:minerD===Infinity?"≥1":fmt(minerD,3),u:"",cls:minerD>=1?"bad":(minerD>=0.7?"warn":"")}
+ ];
+ $("kpis").innerHTML=kpis.map(k=>"<div class='kpi "+(k.cls||"")+"'><div class='kl'>"+esc(isAr()?k.ar:k.en)+"</div><div class='kv'>"+esc(k.v)+" <span class='ku'>"+esc(k.u)+"</span></div></div>").join("");
+}
+function renderTensile(){
+ const {pts,tens,o}=R;
+ const cv=$("ssChart");const {ctx,w,h}=setupCanvas(cv);
+ const xmax=Math.max(...pts.map(p=>p.e))*1.05,ymax=Math.max(tens.uts*1.15,10);
+ const ymin=Math.min(0,Math.min(...pts.map(p=>p.s))*1.15);
+ const pad={l:64,r:16,t:16,b:48};
+ const {X,Y}=axes(ctx,w,h,pad,0,xmax,ymin,ymax,isAr()?"الانفعال ε":"Strain ε","σ (MPa)");
+ plotLine(ctx,pts.map(p=>({x:p.e,y:p.s})),X,Y,"#34ffb2",2.6,null,clipOf(w,h,pad));
+ if(fin(tens.E_GPa)&&tens.E_GPa>0){
+  const E=tens.E_GPa*1000;
+  plotLine(ctx,[{x:0.002,y:0},{x:0.002+ymax/E,y:ymax}],X,Y,"#ffd166",1.8,[6,5],clipOf(w,h,pad));
+ }
+ if(tens.yieldOff)dot(ctx,X(tens.yieldOff.e),Y(tens.yieldOff.s),"#ffd166","σy,0.2%");
+ const utsPt=pts.reduce((a,p)=>p.s>a.s?p:a,pts[0]);
+ dot(ctx,X(utsPt.e),Y(utsPt.s),"#ff5ea8","UTS");
+ dot(ctx,X(tens.fracStrain),Y(tens.fracStress),"#ff6b6b",isAr()?"كسر":"fracture");
+ const srcTxt=tensileSource==="model"
+  ?(isAr()?"المصدر: نموذج تعليمي ثنائي الخطية (موسوم — ليس قياساً). الخط المتقطع: خط إزاحة 0.2%.":"Source: labelled bilinear teaching model (not a measurement). Dashed line: 0.2% offset line.")
+  :tensileSource==="sample"
+  ?(isAr()?"المصدر: عيّنة اصطناعية موسومة مولّدة داخل المختبر. الخط المتقطع: خط إزاحة 0.2%.":"Source: labelled synthetic sample generated in the lab. Dashed line: 0.2% offset line.")
+  :(isAr()?"المصدر: CSV مستورد منك وحُلّل فعلياً على جهازك. الخط المتقطع: خط إزاحة 0.2%.":"Source: your imported CSV, genuinely analysed on your device. Dashed line: 0.2% offset line.");
+ $("ssCap").textContent=srcTxt;
+ $("tensileTable").innerHTML=
+  row("معامل يونغ E (انحدار ابتدائي)","Young's modulus E (initial regression)",fmt(tens.E_GPa,2),"GPa")+
+  row("جودة الانحدار R² (نقاط: "+tens.initCount+")","Regression R² ("+tens.initCount+" points)",fin(tens.R2)?fmt(tens.R2,4):"—","")+
+  row("خضوع إزاحة 0.2%","0.2% offset yield",tens.yieldOff?fmt(tens.yieldOff.s,1):(isAr()?"لا تقاطع":"no intersection"),tens.yieldOff?"MPa":"")+
+  row("انفعال الخضوع","Yield strain",tens.yieldOff?fmt(tens.yieldOff.e*100,3):"—","%")+
+  row("UTS (أقصى إجهاد)","UTS (maximum stress)",fmt(tens.uts,1),"MPa")+
+  row("انفعال UTS (بدء العنق)","UTS strain (necking onset)",fmt(tens.utsStrain*100,2),"%")+
+  row("إجهاد الكسر","Fracture stress",fmt(tens.fracStress,1),"MPa")+
+  row("انفعال الكسر / المطيلية","Fracture strain / ductility",fmt(tens.ductility,2),"%")+
+  row("المرونة Ur (حتى الخضوع)","Resilience Ur (to yield)",tens.resilience==null?"—":fmt(tens.resilience,3),"MJ/m³")+
+  row("المتانة Ut (حتى الكسر)","Toughness Ut (to fracture)",fmt(tens.toughness,2),"MJ/m³")+
+  row("عدد نقاط المنحنى","Curve points",fmtInt(tens.points),"");
+ ["tE","tSy","tUts","tEf"].forEach(id=>{$(id).disabled=(tensileSource!=="model");});
+ const warns=[];
+ if(tensileSource==="model"&&(o.tSy/(o.tE*1000))>=(o.tEf/100))warns.push({cls:"bad",t:isAr()?"انفعال الخضوع σy/E أكبر من انفعال الكسر εf المدخل — المنحنى مرن حتى الكسر ولا يبلغ UTS. صحّح القيم.":"Yield strain σy/E exceeds the entered fracture strain εf — the curve is elastic to fracture and never reaches UTS. Please correct the inputs."});
+ if(fin(tens.E_GPa)&&tens.E_GPa<=0)warns.push({cls:"bad",t:isAr()?"معامل يونغ المحسوب غير موجب — المنحنى غير فيزيائي وخضوع الإزاحة غير موثوق.":"Computed Young's modulus is non-positive — the curve is non-physical and offset yield is unreliable."});
+ if(o.tUts<o.tSy&&tensileSource==="model")warns.push({t:isAr()?"تحذير: UTS المدخل أقل من الخضوع — رُفع UTS في النموذج إلى قيمة الخضوع. صحّح القيم.":"Warning: entered UTS is below yield — the model raised UTS to the yield value. Please correct the inputs."});
+ if(!tens.yieldOff)warns.push({t:isAr()?"لا يوجد تقاطع لخط إزاحة 0.2% مع المنحنى ضمن البيانات — الخضوع غير معرّف لهذا المنحنى.":"The 0.2% offset line does not intersect the curve within the data — offset yield is undefined for this curve."});
+ if(tens.initCount<3)warns.push({t:isAr()?"معامل يونغ من نقطتين فقط — أول عيّنة قد تكون بعد الخضوع، فالقيمة حدّ تقريبي لا قياس موثوق.":"Young's modulus from only two points — the first sample may already be past yield, so it is a rough bound, not a reliable measurement."});
+ if(fin(tens.R2)&&tens.R2<0.95)warns.push({t:isAr()?"R² منخفض ("+fmt(tens.R2,3)+") — الجزء الابتدائي غير خطي أو صاخب؛ E تقديري.":"Low R² ("+fmt(tens.R2,3)+") — the initial portion is non-linear or noisy; E is approximate."});
+ $("tensileWarn").innerHTML=warnHtml(warns);
+}
+function renderMohr(){
+ const {o,mohr,atTheta}=R;
+ const cv=$("mohrChart");const {ctx,w,h}=setupCanvas(cv);
+ const span=Math.max(mohr.R*1.35,Math.abs(mohr.s1),Math.abs(mohr.s2),10);
+ const pad={l:64,r:16,t:16,b:48};
+ /* equal aspect so the Mohr circle is a true circle */
+ const pxPerUnit=Math.min((w-pad.l-pad.r)/(2*span*1.25),(h-pad.t-pad.b)/(2*span));
+ const xHalf=(w-pad.l-pad.r)/(2*pxPerUnit),yHalf=(h-pad.t-pad.b)/(2*pxPerUnit);
+ const {X,Y}=axes(ctx,w,h,pad,mohr.avg-xHalf,mohr.avg+xHalf,-yHalf,yHalf,"σ (MPa)","τ (MPa)");
+ ctx.strokeStyle="#38e1ff";ctx.lineWidth=2.6;ctx.beginPath();
+ const rx=(X(mohr.avg+mohr.R)-X(mohr.avg)),ry=(Y(0)-Y(mohr.R));
+ ctx.ellipse(X(mohr.avg),Y(0),Math.abs(rx),Math.abs(ry),0,0,6.283);ctx.stroke();
+ plotLine(ctx,[{x:o.mSx,y:o.mTxy},{x:o.mSy,y:-o.mTxy}],X,Y,"#8a7dff",2);
+ dot(ctx,X(o.mSx),Y(o.mTxy),"#34ffb2","X");
+ dot(ctx,X(o.mSy),Y(-o.mTxy),"#ff5ea8","Y");
+ dot(ctx,X(mohr.s1),Y(0),"#ffd166","σ1");
+ dot(ctx,X(mohr.s2),Y(0),"#ffd166","σ2");
+ dot(ctx,X(atTheta.sxT),Y(atTheta.txyT),"#ffffff","θ");
+ $("mohrCap").textContent=isAr()
+  ?"دائرة مور: المركز ("+fmt(mohr.avg,1)+", 0) MPa ونصف القطر "+fmt(mohr.R,1)+" MPa. النقطة البيضاء: وجه x عند θ="+fmt(o.mTheta,0)+"°."
+  :"Mohr circle: centre ("+fmt(mohr.avg,1)+", 0) MPa, radius "+fmt(mohr.R,1)+" MPa. White point: x-face at θ="+fmt(o.mTheta,0)+"°.";
+ const cv2=$("thetaChart");const s2=setupCanvas(cv2);
+ const thPts=[],tauPts=[];
+ for(let d=-90;d<=90;d+=2){const st=stressAt(o.mSx,o.mSy,o.mTxy,d);
+  thPts.push({x:d,y:st.sxT});tauPts.push({x:d,y:st.txyT});}
+ const yMax=Math.max(...thPts.map(p=>Math.abs(p.y)),...tauPts.map(p=>Math.abs(p.y)),10)*1.15;
+ const ax2=axes(s2.ctx,s2.w,s2.h,pad,-90,90,-yMax,yMax,"θ (°)","MPa");
+ plotLine(s2.ctx,thPts,ax2.X,ax2.Y,"#34ffb2",2.4,null,clipOf(s2.w,s2.h,pad));
+ plotLine(s2.ctx,tauPts,ax2.X,ax2.Y,"#ff5ea8",2.4,null,clipOf(s2.w,s2.h,pad));
+ const thetaNorm=((o.mTheta+90)%180+180)%180-90;
+ plotLine(s2.ctx,[{x:thetaNorm,y:-yMax},{x:thetaNorm,y:yMax}],ax2.X,ax2.Y,"#ffd166",1.6,[5,5],clipOf(s2.w,s2.h,pad));
+ $("thetaCap").textContent=isAr()
+  ?"أخضر: σx′ مقابل θ · وردي: τx′y′ مقابل θ · المتقطع: زاويتك الحالية. عند θ="+fmt(o.mTheta,0)+"°: σx′="+fmt(atTheta.sxT,1)+"، σy′="+fmt(atTheta.syT,1)+"، τx′y′="+fmt(atTheta.txyT,1)+" MPa."
+  :"Green: σx′ vs θ · Pink: τx′y′ vs θ · Dashed: your current angle. At θ="+fmt(o.mTheta,0)+"°: σx′="+fmt(atTheta.sxT,1)+", σy′="+fmt(atTheta.syT,1)+", τx′y′="+fmt(atTheta.txyT,1)+" MPa.";
+ const sfVm=mohr.vm>0?o.mYield/mohr.vm:Infinity;
+ const sfTr=mohr.tresca>0?o.mYield/mohr.tresca:Infinity;
+ $("mohrTable").innerHTML=
+  row("الإجهاد الرئيسي σ1","Principal stress σ1",fmt(mohr.s1,2),"MPa")+
+  row("الإجهاد الرئيسي σ2","Principal stress σ2",fmt(mohr.s2,2),"MPa")+
+  row("أقصى إجهاد قصّ (داخل المستوى)","Max shear stress (in-plane)",fmt(mohr.tauMax,2),"MPa")+
+  row("الزاوية الرئيسية θp","Principal angle θp",fmt(mohr.thetaP,2),"°")+
+  row("مركز الدائرة (σx+σy)/2","Circle centre (σx+σy)/2",fmt(mohr.avg,2),"MPa")+
+  row("von Mises المكافئ","von Mises equivalent",fmt(mohr.vm,2),"MPa")+
+  row("Tresca المطلق max(|σ1−σ2|,|σ1|,|σ2|)","Absolute Tresca max(|σ1−σ2|,|σ1|,|σ2|)",fmt(mohr.tresca,2),"MPa")+
+  row("عامل أمان von Mises","von Mises safety factor",sfText(sfVm),"")+
+  row("عامل أمان Tresca","Tresca safety factor",sfText(sfTr),"")+
+  row("عند θ: σx′ / σy′ / τx′y′","At θ: σx′ / σy′ / τx′y′",fmt(atTheta.sxT,1)+" / "+fmt(atTheta.syT,1)+" / "+fmt(atTheta.txyT,1),"MPa");
+ const warns=[];
+ if(mohr.R===0)warns.push({t:isAr()?"حالة منحلّة (σx=σy وτxy=0): الزاوية الرئيسية غير معرّفة — أي زاوية رئيسية.":"Degenerate state (σx=σy, τxy=0): principal angle is undefined — every angle is principal."});
+ if(mohr.vm>o.mYield)warns.push({cls:"bad",t:isAr()?"von Mises ("+fmt(mohr.vm,1)+" MPa) يتجاوز الخضوع المختار ("+fmt(o.mYield,0)+" MPa) — خضوع متوقع.":"von Mises ("+fmt(mohr.vm,1)+" MPa) exceeds the chosen yield ("+fmt(o.mYield,0)+" MPa) — yielding expected."});
+ else if(sfVm<1.5)warns.push({t:isAr()?"عامل أمان von Mises أقل من 1.5 — هامش صغير.":"von Mises safety factor below 1.5 — small margin."});
+ else warns.push({cls:"ok",t:isAr()?"الحالة آمنة بمعيار von Mises مقابل الخضوع المختار (عامل أمان "+fmt(sfVm,2)+").":"Safe by von Mises against the chosen yield (safety factor "+fmt(sfVm,2)+")."});
+ $("mohrWarn").innerHTML=warnHtml(warns);
+}
+function renderBeam(){
+ const {o,beam}=R;
+ const uniform=(o.bType==="ssW"||o.bType==="cantW");
+ $("bLoadLabel").textContent=uniform?(isAr()?"الحمل الموزع w":"Uniform load w"):(isAr()?"الحمل النقطي P":"Point load P");
+ $("bLoadUnit").textContent=uniform?"kN/m":"kN";
+ $("bH").disabled=(o.bSection==="circ");
+ const cv=$("beamChart");const {ctx,w,h}=setupCanvas(cv);
+ const N=120,vPts=[],mPts=[];
+ for(let i=0;i<=N;i++){const x=o.bL*i/N;const vm=beamVM(o.bType,o.bL,o.bLoad,x);
+  vPts.push({x,y:vm.V});mPts.push({x,y:vm.M});}
+ if(o.bType==="ssP"){const half=o.bL/2;
+  vPts.push({x:half,y:o.bLoad/2},{x:half,y:-o.bLoad/2});
+  vPts.sort((a,b)=>a.x-b.x||b.y-a.y);}
+ const vMax=Math.max(...vPts.map(p=>Math.abs(p.y)),0.001)*1.2;
+ const mMax=Math.max(...mPts.map(p=>Math.abs(p.y)),0.001)*1.2;
+ const half=h/2;
+ let ax=axes(ctx,w,half,{l:64,r:16,t:14,b:30},0,o.bL,-vMax,vMax,"","V (kN)");
+ plotLine(ctx,vPts,ax.X,ax.Y,"#38e1ff",2.4,null,clipOf(w,half,{l:64,r:16,t:14,b:30}));
+ ctx.save();ctx.translate(0,half);
+ ax=axes(ctx,w,half,{l:64,r:16,t:14,b:40},0,o.bL,-mMax,mMax,"x (m)","M (kN·m)");
+ plotLine(ctx,mPts,ax.X,ax.Y,"#34ffb2",2.4,null,clipOf(w,half,{l:64,r:16,t:14,b:40}));
+ ctx.restore();
+ $("beamCap").textContent=isAr()
+  ?"أعلى: مخطط القصّ V(x) · أسفل: مخطط العزم M(x) — كلاهما تحليلي من حالة الحمل المختارة."
+  :"Top: shear diagram V(x) · Bottom: moment diagram M(x) — both analytic for the chosen load case.";
+ $("beamTable").innerHTML=
+  row("رد فعل المسند/التثبيت RA","Support/fixed reaction RA",fmt(beam.RA,2),"kN")+
+  row(o.bType.startsWith("cant")?"(لا مسند ثانٍ في الكابولي) RB":"رد فعل المسند الثاني RB",o.bType.startsWith("cant")?"(no second support, cantilever) RB":"Second support reaction RB",fmt(beam.RB,2),"kN")+
+  row("الحمل الكلي","Total load",fmt(beam.totalLoad,2),"kN")+
+  row("أقصى قصّ |V|max","Max shear |V|max",fmt(beam.Vmax,2),"kN")+
+  row("أقصى عزم |M|max","Max moment |M|max",fmt(beam.Mmax,3),"kN·m")+
+  row("عزم القصور I","Moment of inertia I",beam.I.toExponential(3),"m⁴")+
+  row("بعد الليف الخارجي c","Outer fibre distance c",fmt(beam.c,1),"mm")+
+  row("إجهاد انحناء أقصى Mc/I","Max bending stress Mc/I",fmt(beam.sigma,2),"MPa")+
+  row("انحراف أقصى (تحليلي)","Max deflection (analytic)",fmt(beam.deltaMm,3),"mm")+
+  row("نسبة الانحراف L/δ","Deflection ratio L/δ",beam.deltaMm>0?fmt(o.bL*1000/beam.deltaMm,0):"∞","")+
+  row("عامل أمان الخضوع","Yield safety factor",sfText(beam.sf),"");
+ const warns=[];
+ if(beam.sf<1)warns.push({cls:"bad",t:isAr()?"إجهاد الانحناء يتجاوز الخضوع — العارضة تخضع تحت هذا الحمل.":"Bending stress exceeds yield — the beam yields under this load."});
+ else if(beam.sf<1.5)warns.push({t:isAr()?"عامل الأمان أقل من 1.5 — هامش صغير.":"Safety factor below 1.5 — small margin."});
+ if(beam.deltaMm>o.bL*1000/250)warns.push({t:isAr()?"الانحراف يتجاوز حداً خدمياً شائعاً L/250 ("+fmt(o.bL*1000/250,1)+" mm) — تحقق من متطلبات الخدمة.":"Deflection exceeds a common serviceability limit L/250 ("+fmt(o.bL*1000/250,1)+" mm) — check serviceability requirements."});
+ $("beamWarn").innerHTML=warnHtml(warns);
+}
+function renderTorsion(){
+ const {o,tors}=R;
+ $("torsionTable").innerHTML=
+  row("العزم القطبي J","Polar moment J",fin(tors.J)?tors.J.toExponential(3):"—",fin(tors.J)?"m⁴":"")+
+  row("إجهاد قصّ أقصى τmax","Max shear stress τmax",fmt(tors.tau,2),"MPa")+
+  row("زاوية الالتواء الكلية φ","Total twist φ",fmt(tors.phiDeg,3),"°")+
+  row("الالتواء لكل متر","Twist per metre",fmt(tors.phiPerM,3),"°/m")+
+  row("القدرة المنقولة P=T·ω","Transmitted power P=T·ω",fmt(tors.powerKw,2),"kW")+
+  row("von Mises المكافئ √3·τ","von Mises equivalent √3·τ",fmt(tors.vm,2),"MPa")+
+  row("عامل أمان الخضوع","Yield safety factor",sfText(tors.sf),"");
+ const warns=[];
+ if(!tors.valid)warns.push({cls:"bad",t:isAr()?"القطر الداخلي يجب أن يكون أصغر من الخارجي — النتائج غير معرّفة حتى تصحّح المدخلات.":"Inner diameter must be smaller than outer — results are undefined until you correct the inputs."});
+ if(tors.sf<1)warns.push({cls:"bad",t:isAr()?"إجهاد الالتواء المكافئ يتجاوز الخضوع — العمود يخضع.":"Equivalent torsion stress exceeds yield — the shaft yields."});
+ else if(tors.sf<1.5)warns.push({t:isAr()?"عامل الأمان أقل من 1.5 — هامش صغير.":"Safety factor below 1.5 — small margin."});
+ $("torsionWarn").innerHTML=warnHtml(warns);
+}
+function lifeText(N){
+ if(N===Infinity)return isAr()?"لا نهائي (دون Se)":"Infinite (below Se)";
+ if(!fin(N)||N<=0)return "—";
+ return fmtInt(N)+(isAr()?" دورة":" cycles");
+}
+function renderFatigue(){
+ const {o,fm,g,life,miner,minerD}=R;
+ const cv=$("snChart");const {ctx,w,h}=setupCanvas(cv);
+ const pad={l:58,r:16,t:16,b:44};
+ const ymax=Math.max(o.fSut*1.05,10);
+ const {X,Y}=axes(ctx,w,h,pad,3,7,0,ymax,"log10 N",isAr()?"سعة الإجهاد (MPa)":"Stress amplitude (MPa)");
+ if(fin(fm.a)&&fin(fm.b)){
+  const pts=[];for(let ln=3;ln<=7.001;ln+=0.1){const N=Math.pow(10,ln);
+   pts.push({x:ln,y:Math.max(fm.Se,Math.min(ymax,fm.a*Math.pow(N,fm.b)))});}
+  plotLine(ctx,pts,X,Y,"#8a7dff",2.6);
+ }
+ plotLine(ctx,[{x:3,y:fm.Se},{x:7,y:fm.Se}],X,Y,"#34ffb2",1.8,[6,5]);
+ if(g.valid&&fin(g.eq)){
+  plotLine(ctx,[{x:3,y:Math.min(g.eq,ymax)},{x:7,y:Math.min(g.eq,ymax)}],X,Y,"#ffd166",1.6,[4,4]);
+  if(fin(life)&&life>=1000&&life!==Infinity&&g.eq<=ymax)
+   dot(ctx,X(Math.min(7,Math.log10(life))),Y(g.eq),"#ff5ea8","N");
+ }
+ $("snCap").textContent=isAr()
+  ?"منحنى Basquin (بنفسجي) من 10³ إلى ركبة 10⁶ ثم هضبة حدّ التحمل، المتقطع الأخضر Se="+fmt(fm.Se,0)+" MPa، والأصفر Sa المكافئة بعد Goodman."
+  :"Basquin curve (violet) from 10³ to the 10⁶ knee, then the endurance plateau; green dashed Se="+fmt(fm.Se,0)+" MPa, yellow Goodman-equivalent Sa.";
+ $("fatigueTable").innerHTML=
+  row("حدّ تحمل العيّنة Se′≈min(0.5·Sut, 700)","Specimen endurance Se′≈min(0.5·Sut, 700)",fmt(fm.SePrime,1),"MPa")+
+  row("حدّ التحمل المعدّل Se=ka·kb·Se′","Modified endurance Se=ka·kb·Se′",fmt(fm.Se,1),"MPa")+
+  row("مقاومة 10³ دورة 0.9·Sut","10³-cycle strength 0.9·Sut",fmt(fm.s1000,1),"MPa")+
+  row("ثابتا Basquin a / b","Basquin constants a / b",fin(fm.a)?fmt(fm.a,1)+" / "+fmt(fm.b,4):"—",fin(fm.a)?"MPa":"")+
+  row("Sa المكافئة (Goodman)","Equivalent Sa (Goodman)",g.valid?fmt(g.eq,1):(isAr()?"غير صالحة: Sm≥Sut":"invalid: Sm≥Sut"),g.valid?"MPa":"")+
+  row("العمر المتوقع عند Sa/Sm","Predicted life at Sa/Sm",lifeText(life),"")+
+  row("ضرر Miner الكلي D","Total Miner damage D",minerD===Infinity?(isAr()?"≥1 (كتلة غير صالحة)":"≥1 (invalid block)"):fmt(minerD,4),"")+
+  row("العمر المتبقي تقريبياً (1−D)","Approx. remaining life fraction (1−D)",minerD===Infinity?"0":fmt(Math.max(0,1-minerD)*100,1),"%");
+ const warns=[{t:isAr()?"تنبيه: تقديرات الكلال تقريبية (نموذج Basquin/Marin مبسط موسوم) — ليست تصميماً معتمداً ولا تغني عن اختبار فعلي.":"Note: fatigue estimates are approximate (labelled simplified Basquin/Marin model) — not a certified design and no substitute for testing."}];
+ if(!g.valid)warns.push({cls:"bad",t:isAr()?"Sm ≥ Sut: تصحيح Goodman غير صالح — الإجهاد المتوسط وحده يبلغ مقاومة الشدّ.":"Sm ≥ Sut: Goodman correction invalid — mean stress alone reaches tensile strength."});
+ if(o.fSm<0)warns.push({t:isAr()?"إجهاد متوسط ضاغط: لا عقوبة Goodman في هذا النموذج المبسط (موسوم).":"Compressive mean stress: no Goodman penalty in this simplified model (labelled)."});
+ if(o.fSm+o.fSa>=o.fSut)warns.push({cls:"bad",t:isAr()?"أقصى إجهاد Sm+Sa يبلغ Sut أو يتجاوزه — كسر ساكن يسبق الكلال؛ العمر المعروض خارج نطاق النموذج.":"Peak stress Sm+Sa reaches or exceeds Sut — static fracture precedes fatigue; the displayed life is outside the model range."});
+ if(o.fSm-o.fSa<=-o.fSut)warns.push({cls:"bad",t:isAr()?"أدنى إجهاد Sm−Sa يتجاوز −Sut — حالة غير فيزيائية لهذه المادة.":"Minimum stress Sm−Sa exceeds −Sut — non-physical state for this material."});
+ if(fin(life)&&life>0&&life<1000)warns.push({t:isAr()?"العمر المتوقع أقل من 10³ دورة — منطقة دورات منخفضة خارج نطاق بناء Basquin هنا.":"Predicted life below 10³ cycles — low-cycle region outside this Basquin construction."});
+ if(R.miner.some(m=>m.Sm+m.Sa>=o.fSut))warns.push({cls:"bad",t:isAr()?"كتلة Miner أو أكثر فيها Sm+Sa ≥ Sut — كسر ساكن يسبق الكلال في تلك الكتلة.":"One or more Miner blocks have Sm+Sa ≥ Sut — static fracture precedes fatigue in that block."});
+ if(R.miner.some(m=>fin(m.N)&&m.N>0&&m.N<1000))warns.push({t:isAr()?"كتلة Miner أو أكثر عمرها أقل من 10³ دورة — خارج نطاق بناء Basquin هنا.":"One or more Miner blocks have life below 10³ cycles — outside this Basquin construction."});
+ if(minerD>=1)warns.push({cls:"bad",t:isAr()?"ضرر Miner D ≥ 1 — فشل كلال متوقع تقريبياً ضمن هذه الكتل.":"Miner damage D ≥ 1 — fatigue failure expected approximately within these blocks."});
+ else if(minerD>=0.7)warns.push({t:isAr()?"ضرر Miner يقترب من 1 — هامش عمر صغير.":"Miner damage approaching 1 — small life margin."});
+ $("fatigueWarn").innerHTML=warnHtml(warns);
+ $("minerTable").innerHTML=miner.map((m,i)=>
+  "<tr><td>"+(i+1)+"</td><td class='v'>"+fmt(m.Sa,0)+"</td><td class='v'>"+fmt(m.Sm,0)+"</td><td class='v'>"+fmtInt(m.n)+"</td><td class='v'>"+(m.valid?fmt(m.eq,1):"—")+"</td><td class='v'>"+(m.N===Infinity?"∞":fmtInt(m.N))+"</td><td class='v'>"+(m.dmg===Infinity?"≥1":fmt(m.dmg,4))+"</td></tr>").join("");
+}
+function renderMaterials(){
+ const sortKey=$("matSort").value;
+ const minE=clampNum($("matMinE"),0,0,2000),maxRho=clampNum($("matMaxRho"),0,0,30000);
+ let mats=allMaterials().filter(m=>(minE===0||m.E>=minE)&&(maxRho===0||m.rho<=maxRho));
+ const key={specE:m=>-(m.E/m.rho),specY:m=>-(m.yield/m.rho),E:m=>-m.E,rho:m=>m.rho,yield:m=>-m.yield}[sortKey];
+ mats=mats.slice().sort((a,b)=>key(a)-key(b));
+ $("matTable").innerHTML=mats.map(m=>{
+  const name=(isAr()?m.nameAr:m.nameEn)+(m.src==="imported"?(isAr()?" (مستوردة)":" (imported)"):"");
+  return "<tr><td>"+esc(name)+"</td><td class='v'>"+fmt(m.E,1)+"</td><td class='v'>"+fmtInt(m.rho)+"</td><td class='v'>"+fmt(m.yield,0)+"</td><td class='v'>"+fmt(m.uts,0)+"</td><td class='v'>"+fmt(m.E*1000/m.rho,2)+"</td><td class='v'>"+fmt(m.yield*1000/m.rho,1)+"</td></tr>";}).join("")
+  ||"<tr><td colspan='7'>"+(isAr()?"لا مواد تطابق الفلترة.":"No materials match the filter.")+"</td></tr>";
+ const cv=$("ashbyChart");const {ctx,w,h}=setupCanvas(cv);
+ const pad={l:62,r:20,t:18,b:46};
+ const all=allMaterials();
+ const xMax=Math.max(...all.map(m=>m.rho))*1.12,yMax=Math.max(...all.map(m=>m.E))*1.18;
+ const {X,Y}=axes(ctx,w,h,pad,0,xMax,0,yMax,"ρ (kg/m³)","E (GPa)");
+ const cols=["#34ffb2","#38e1ff","#8a7dff","#ff5ea8","#ffd166"];
+ mats.forEach((m,i)=>{
+  dot(ctx,X(m.rho),Y(m.E),m.src==="imported"?"#ffffff":cols[i%cols.length],
+      (isAr()?m.nameAr:m.nameEn).slice(0,26),i%2?18:-8);
+ });
+ $("ashbyCap").textContent=isAr()
+  ?"مخطط Ashby: معامل يونغ E مقابل الكثافة ρ — الأعلى والأيسر أفضل للجساءة خفيفة الوزن. معروض: "+mats.length+" مادة (قيم نموذجية موسومة؛ البيضاء مستوردة منك)."
+  :"Ashby chart: Young's modulus E vs density ρ — upper-left is best for light stiff design. Shown: "+mats.length+" materials (labelled typical values; white = imported by you).";
+}
+function renderLimits(){
+ const items=isAr()?[
+  "قيم المواد نموذجية تعليمية موسومة — تختلف فعلياً حسب السبيكة والمعالجة؛ تحقق من ورقة بيانات المورّد قبل أي تصميم.",
+  "منحنى الشدّ النموذجي ثنائي الخطية تعليمي (مرن + تصلّد خطي + عنق خطي) — ليس قياساً ولا نموذج Ramberg–Osgood؛ منحنى CSV المستورد يُحلَّل كما هو.",
+  "دائرة مور لإجهاد مستوٍ فقط (σz=0)؛ Tresca المطلق يشمل σ3=0 خارج المستوى.",
+  "الانحناء: نظرية أويلر–برنولي، انحرافات صغيرة، مقطع ثابت، بلا قصّ عرضي ولا تركيز إجهاد.",
+  "الالتواء: أعمدة دائرية فقط، مادة مرنة خطية، بلا تركيز إجهاد عند الأكتاف أو الخوابير.",
+  "الكلال: Basquin + Marin مبسط (سطح وحجم فقط، بلا حرارة/موثوقية/تركيز إجهاد) وGoodman وMiner خطي — تقديرات تقريبية، ليست تصميماً معتمداً.",
+  "معاملات المنحنى النموذجي معلنة: بدء العنق عند 60% من εf وإجهاد كسر 80% من UTS؛ المرونة Ur=σy²/(2E) طاقة مرنة مستردة. الزجاج قصف بلا خضوع وقيمته مقاومة كسر نموذجية.",
+  "حدّ التحمل Se يفترض سلوكاً فولاذياً؛ سبائك الألمنيوم لا حدّ تحمل حقيقي لها، وعوامل ka المبسطة قد تكون غير محافظة بنحو 20% مقابل صيغة Shigley.",
+  "لا توجد قياسات حقيقية في هذا المختبر؛ العيّنة الاصطناعية موسومة، وبيانات CSV تبقى على جهازك."
+ ]:[
+  "Material values are labelled teaching-typical values — real alloys vary with composition and processing; verify against the supplier datasheet before any design.",
+  "The model tensile curve is a bilinear teaching model (elastic + linear hardening + linear necking) — not a measurement and not Ramberg–Osgood; an imported CSV curve is analysed as-is.",
+  "Mohr's circle is plane stress only (σz=0); Absolute Tresca includes out-of-plane σ3=0.",
+  "Bending: Euler–Bernoulli theory, small deflections, prismatic section, no transverse shear or stress concentration.",
+  "Torsion: circular shafts only, linear-elastic material, no stress concentration at shoulders or keyways.",
+  "Fatigue: Basquin + simplified Marin (surface and size only; no temperature/reliability/stress concentration), Goodman and linear Miner — approximate estimates, not a certified design.",
+  "Model-curve parameters are declared: necking onset at 60% of εf and fracture stress 80% of UTS; resilience Ur=σy²/(2E) is recovered elastic energy. Glass is brittle with no yield; its value is a typical fracture strength.",
+  "The endurance limit Se assumes steel-like behaviour; aluminium alloys have no true endurance limit, and the simplified ka factors can be ~20% non-conservative versus the Shigley formula.",
+  "There are no real measurements in this lab; the synthetic sample is labelled, and CSV data stays on your device."
+ ];
+ $("limitsBox").innerHTML="<ul>"+items.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul>";
+}
+</script>
+<script>
+"use strict";
+/* ---------- Import handlers ---------- */
+function msgBox(id,text,cls){$(id).innerHTML=text?"<div class='warn "+(cls||"")+"'>"+esc(text)+"</div>":"";}
+function importTensileCSV(text,sourceLabel){
+ const rows=parseCSV(text);
+ if(!rows.length){msgBox("tensileCsvMsg",isAr()?"الملف فارغ — الصق صفوف strain,stress.":"Empty input — paste strain,stress rows.","bad");return false;}
+ let start=0;
+ if(isHeaderRow(rows[0])){
+  const h=rows[0].map(c=>String(c).trim().toLowerCase());
+  if(h.some(c=>c.includes("%")||c.includes("percent")||c.includes("pct"))){
+   msgBox("tensileCsvMsg",isAr()?"الانفعال يجب أن يكون كسراً عشرياً (0.002) لا نسبة مئوية — حوّل العمود بقسمته على 100.":"Strain must be a decimal fraction (0.002), not a percent — divide the column by 100.","bad");return false;}
+  if(h.length!==2||!(h[0].includes("strain")||h[0].includes("epsilon"))||!(h[1]&&h[1].includes("stress"))){
+   msgBox("tensileCsvMsg",isAr()?"ترويسة غير متوقعة: المطلوب strain,stress بالترتيب.":"Unexpected header: expected strain,stress in that order.","bad");return false;}
+  start=1;
+ }
+ const data=rows.slice(start);
+ if(data.length>5000){msgBox("tensileCsvMsg",isAr()?"تجاوز حد 5000 صف ("+data.length+").":"Exceeds the 5000-row limit ("+data.length+").","bad");return false;}
+ if(data.length<5){msgBox("tensileCsvMsg",isAr()?"يلزم 5 نقاط على الأقل للتحليل (وجد "+data.length+").":"At least 5 points are required (found "+data.length+").","bad");return false;}
+ const pts=[];
+ for(let i=0;i<data.length;i++){const r=data[i];
+  if(r.length<2){msgBox("tensileCsvMsg",(isAr()?"الصف ":"Row ")+(i+start+1)+(isAr()?" ينقصه عمود.":" is missing a column."),"bad");return false;}
+  if(r.length>2&&r.slice(2).some(c=>String(c).trim()!=="")){msgBox("tensileCsvMsg",(isAr()?"عمود زائد في الصف ":"Extra column in row ")+(i+start+1)+(isAr()?" — المطلوب عمودان فقط strain,stress.":" — exactly two columns strain,stress are expected."),"bad");return false;}
+  const e=numCell(r[0]),s=numCell(r[1]);
+  if(!fin(e)||!fin(s)){msgBox("tensileCsvMsg",(isAr()?"قيمة غير عددية في الصف ":"Non-numeric value in row ")+(i+start+1)+".","bad");return false;}
+  if(e<0||e>2){msgBox("tensileCsvMsg",(isAr()?"انفعال خارج النطاق 0–2 في الصف ":"Strain outside 0–2 in row ")+(i+start+1)+(isAr()?" — الانفعال كسر عشري (0.002) لا نسبة مئوية.":" — strain is a decimal fraction (0.002), not a percent."),"bad");return false;}
+  if(s<-100||s>20000){msgBox("tensileCsvMsg",(isAr()?"إجهاد خارج نطاق معقول MPa في الصف ":"Stress outside a plausible MPa range in row ")+(i+start+1)+".","bad");return false;}
+  if(pts.length&&e<=pts[pts.length-1].e){msgBox("tensileCsvMsg",(isAr()?"الانفعال يجب أن يتزايد بصرامة — خلل في الصف ":"Strain must strictly increase — problem at row ")+(i+start+1)+".","bad");return false;}
+  pts.push({e,s});
+ }
+ const maxS=Math.max(...pts.map(p=>p.s)),minS=Math.min(...pts.map(p=>p.s));
+ if(maxS<=0||minS<-0.05*maxS||pts[pts.length-1].s<0){msgBox("tensileCsvMsg",isAr()?"إجهادات سالبة جوهرية في المنحنى — منحنى شدّ غير فيزيائي.":"Substantial negative stresses in the curve — non-physical tensile curve.","bad");return false;}
+ csvPoints=pts;tensileSource=sourceLabel||"csv";
+ render();
+ const t=R.tens;
+ msgBox("tensileCsvMsg",(isAr()
+  ?"تم تحليل "+pts.length+" نقطة: E="+fmt(t.E_GPa,1)+" GPa، UTS="+fmt(t.uts,0)+" MPa"+(t.yieldOff?"، خضوع إزاحة "+fmt(t.yieldOff.s,0)+" MPa.":".")
+  :"Analysed "+pts.length+" points: E="+fmt(t.E_GPa,1)+" GPa, UTS="+fmt(t.uts,0)+" MPa"+(t.yieldOff?", offset yield "+fmt(t.yieldOff.s,0)+" MPa.":".")),"ok");
+ if(tensileSource==="sample")logEvent("حُلّلت العيّنة الاصطناعية الموسومة ("+pts.length+" نقطة).","Analysed the labelled synthetic sample ("+pts.length+" points).");else logEvent("استُورد منحنى شدّ CSV ("+pts.length+" نقطة) وحُلّل.","Imported tensile CSV curve ("+pts.length+" points) and analysed it.");
+ return true;
+}
+function syntheticSample(){
+ /* Labelled synthetic: E=200 GPa, sy=350, UTS=510, ef=22% + deterministic ripple */
+ const base=modelCurve(200,350,510,22);
+ const lines=["strain,stress"];
+ base.forEach((p,i)=>{if(i%4!==0&&i!==base.length-1)return;
+  const ripple=1+0.004*Math.sin(i*1.7);
+  lines.push(p.e.toFixed(6)+","+(p.s*ripple).toFixed(2));});
+ $("tensileCsv").value=lines.join("\n");
+ importTensileCSV($("tensileCsv").value,"sample");
+}
+function parseMiner(text){
+ const rows=parseCSV(text);
+ if(!rows.length)return {err:isAr()?"لا كتل — أدخل أسطر Sa,Sm,n.":"No blocks — enter Sa,Sm,n lines."};
+ let start=0;
+ if(isHeaderRow(rows[0])){
+  const h=rows[0].map(c=>String(c).trim().toLowerCase());
+  if(!(h.length===3&&h[0]==="sa"&&h[1]==="sm"&&h[2]==="n"))
+   return {err:isAr()?"ترويسة غير متوقعة: المطلوب Sa,Sm,n بالترتيب (أو بلا ترويسة).":"Unexpected header: expected Sa,Sm,n in that order (or no header)."};
+  start=1;
+ }
+ const data=rows.slice(start);
+ if(data.length>200)return {err:isAr()?"تجاوز حد 200 كتلة.":"Exceeds the 200-block limit."};
+ if(!data.length)return {err:isAr()?"لا كتل بيانات.":"No data blocks."};
+ const blocks=[];
+ for(let i=0;i<data.length;i++){const r=data[i];
+  if(r.length<3)return {err:(isAr()?"الكتلة ":"Block ")+(i+1)+(isAr()?" ينقصها عمود (Sa,Sm,n).":" is missing a column (Sa,Sm,n).")};
+  if(r.length>3&&r.slice(3).some(c=>String(c).trim()!==""))return {err:(isAr()?"عمود زائد في الكتلة ":"Extra column in block ")+(i+1)+"."};
+  const Sa=numCell(r[0]),Sm=numCell(r[1]),n=numCell(r[2]);
+  if(!fin(Sa)||!fin(Sm)||!fin(n))return {err:(isAr()?"قيمة غير عددية في الكتلة ":"Non-numeric value in block ")+(i+1)+"."};
+  if(Sa<0||Sa>6000||Sm<-6000||Sm>6000||n<0||n>1e12)return {err:(isAr()?"قيم خارج النطاق في الكتلة ":"Out-of-range values in block ")+(i+1)+"."};
+  blocks.push({Sa,Sm,n});
+ }
+ return {blocks};
+}
+function applyMiner(text){
+ const res=parseMiner(text);
+ if(res.err){msgBox("minerMsg",res.err,"bad");return false;}
+ minerBlocks=res.blocks;render();
+ msgBox("minerMsg",(isAr()?"حُسب ضرر Miner لـ":"Miner damage computed for ")+minerBlocks.length+(isAr()?" كتلة: D=":" blocks: D=")+(R.minerD===Infinity?"≥1":fmt(R.minerD,4))+".",R.minerD>=1?"bad":"ok");
+ logEvent("حُدّثت كتل Miner ("+minerBlocks.length+") وضررها D="+(R.minerD===Infinity?"≥1":fmt(R.minerD,4))+".",
+          "Miner blocks updated ("+minerBlocks.length+"), damage D="+(R.minerD===Infinity?"≥1":fmt(R.minerD,4))+".");
+ return true;
+}
+function importMaterials(text){
+ const rows=parseCSV(text);
+ if(!rows.length){msgBox("matMsg",isAr()?"المدخل فارغ.":"Empty input.","bad");return false;}
+ let start=0;
+ const firstNumeric=rows[0].length>=5&&[1,2,3,4].every(i=>fin(numCell(rows[0][i])));
+ if(!firstNumeric){
+  const h=rows[0].map(c=>String(c).trim().toLowerCase());
+  if(!(h.length===5&&h[0].includes("name")&&(h[1]||"").includes("e")&&((h[2]||"").includes("density")||(h[2]||"").includes("rho"))&&(h[3]||"").includes("yield")&&(h[4]||"").includes("uts"))){
+   msgBox("matMsg",isAr()?"ترويسة غير متوقعة: المطلوب name,E_GPa,density,yield_MPa,uts_MPa بالترتيب (أو بلا ترويسة).":"Unexpected header: expected name,E_GPa,density,yield_MPa,uts_MPa in that order (or no header).","bad");return false;}
+  start=1;
+ }
+ const data=rows.slice(start);
+ if(data.length>200){msgBox("matMsg",isAr()?"تجاوز حد 200 مادة.":"Exceeds the 200-material limit.","bad");return false;}
+ if(!data.length){msgBox("matMsg",isAr()?"لا صفوف مواد.":"No material rows.","bad");return false;}
+ const added=[];
+ for(let i=0;i<data.length;i++){const r=data[i];
+  if(r.length<5){msgBox("matMsg",(isAr()?"الصف ":"Row ")+(i+start+1)+(isAr()?" ينقصه عمود.":" is missing a column."),"bad");return false;}
+  if(r.length>5&&r.slice(5).some(c=>String(c).trim()!=="")){msgBox("matMsg",(isAr()?"عمود زائد في الصف ":"Extra column in row ")+(i+start+1)+".","bad");return false;}
+  const name=String(r[0]).replace(/[\r\n]+/g," ").trim().slice(0,80);
+  const E=numCell(r[1]),rho=numCell(r[2]),y=numCell(r[3]),u=numCell(r[4]);
+  if(!name||!fin(E)||!fin(rho)||!fin(y)||!fin(u)){msgBox("matMsg",(isAr()?"قيمة غير صالحة في الصف ":"Invalid value in row ")+(i+start+1)+".","bad");return false;}
+  if(E<=0||E>2000||rho<50||rho>30000||y<0||y>10000||u<0||u>12000){msgBox("matMsg",(isAr()?"قيم خارج النطاق في الصف ":"Out-of-range values in row ")+(i+start+1)+".","bad");return false;}
+  if(y>u){msgBox("matMsg",(isAr()?"الخضوع أكبر من UTS في الصف ":"Yield exceeds UTS in row ")+(i+start+1)+".","bad");return false;}
+  added.push({nameAr:name,nameEn:name,E,rho,yield:y,uts:u,src:"imported"});
+ }
+ const seen=new Set(importedMaterials.map(m=>m.nameEn+"|"+m.E+"|"+m.rho+"|"+m.yield+"|"+m.uts));
+ const fresh=added.filter(m=>{const k=m.nameEn+"|"+m.E+"|"+m.rho+"|"+m.yield+"|"+m.uts;
+  if(seen.has(k))return false;seen.add(k);return true;});
+ if(importedMaterials.length+fresh.length>200){msgBox("matMsg",isAr()?"تجاوز سقف 200 مادة مستوردة إجمالاً.":"Exceeds the 200 total imported-materials cap.","bad");return false;}
+ importedMaterials=importedMaterials.concat(fresh);render();
+ msgBox("matMsg",(isAr()?"أُضيفت ":"Added ")+fresh.length+(isAr()?" مادة مستوردة (موسومة)":" imported material(s) (labelled)")+(fresh.length<added.length?(isAr()?" — حُذف "+(added.length-fresh.length)+" مكرر.":" — "+(added.length-fresh.length)+" duplicate(s) skipped.") :"."),"ok");
+ logEvent("استُوردت "+fresh.length+" مادة CSV.","Imported "+fresh.length+" materials from CSV.");
+ return true;
+}
+function readFileInto(input,fn,msgId){
+ const f=input.files&&input.files[0];input.value="";if(!f)return;
+ if(f.size>2*1024*1024){
+  if(msgId)msgBox(msgId,isAr()?"الملف أكبر من 2MB — رُفض.":"File larger than 2MB — rejected.","bad");
+  logEvent("رفض ملف أكبر من 2MB.","Rejected a file larger than 2MB.");return;}
+ const reader=new FileReader();
+ reader.onload=()=>fn(String(reader.result||""));
+ reader.onerror=()=>{if(msgId)msgBox(msgId,isAr()?"تعذّرت قراءة الملف.":"Could not read the file.","bad");};
+ reader.readAsText(f);
+}
+
+/* ---------- Export (formula-injection safe, no NaN/Infinity) ---------- */
+function safeCell(v){
+ if(typeof v==="number"){return fin(v)?String(v):"";}
+ let s=String(v==null?"":v);
+ if(/^[=+\-@\t\r]/.test(s))s="'"+s;
+ if(/[",\n\r]/.test(s))s='"'+s.replace(/"/g,'""')+'"';
+ return s;
+}
+function exportRows(){
+ const {o,tens,mohr,beam,tors,fm,g,life,minerD}=R;
+ const rows=[
+  ["section","metric","value","unit"],
+  ["meta","lab","LAB 15 Materials Science & Mechanics of Materials",""],
+  ["meta","developer","Developer Mortada",""],
+  ["tensile","source",tensileSource,""],
+  ["tensile","E_regression_GPa",fin(tens.E_GPa)?+tens.E_GPa.toFixed(3):"","GPa"],
+  ["tensile","regression_R2",fin(tens.R2)?+tens.R2.toFixed(5):"",""],
+  ["tensile","offset_yield_MPa",tens.yieldOff?+tens.yieldOff.s.toFixed(2):"","MPa"],
+  ["tensile","UTS_MPa",+tens.uts.toFixed(2),"MPa"],
+  ["tensile","fracture_stress_MPa",+tens.fracStress.toFixed(2),"MPa"],
+  ["tensile","ductility_pct",+tens.ductility.toFixed(3),"%"],
+  ["tensile","resilience_MJ_m3",tens.resilience==null?"":+tens.resilience.toFixed(4),"MJ/m3"],
+  ["tensile","toughness_MJ_m3",+tens.toughness.toFixed(3),"MJ/m3"],
+  ["mohr","sigma_x_MPa",o.mSx,"MPa"],["mohr","sigma_y_MPa",o.mSy,"MPa"],["mohr","tau_xy_MPa",o.mTxy,"MPa"],
+  ["mohr","sigma1_MPa",+mohr.s1.toFixed(3),"MPa"],["mohr","sigma2_MPa",+mohr.s2.toFixed(3),"MPa"],
+  ["mohr","tau_max_MPa",+mohr.tauMax.toFixed(3),"MPa"],["mohr","theta_p_deg",+mohr.thetaP.toFixed(3),"deg"],
+  ["mohr","von_mises_MPa",+mohr.vm.toFixed(3),"MPa"],["mohr","tresca_MPa",+mohr.tresca.toFixed(3),"MPa"],
+  ["beam","case",o.bType,""],["beam","span_m",o.bL,"m"],["beam","load",o.bLoad,o.bType.endsWith("W")?"kN/m":"kN"],
+  ["beam","Mmax_kNm",+beam.Mmax.toFixed(4),"kN·m"],["beam","sigma_max_MPa",+beam.sigma.toFixed(3),"MPa"],
+  ["beam","deflection_mm",+beam.deltaMm.toFixed(4),"mm"],
+  ["beam","safety_factor",beam.sf===Infinity?"":+beam.sf.toFixed(3),""],
+  ["torsion","torque_Nm",o.sT,"N·m"],["torsion","tau_max_MPa",+tors.tau.toFixed(3),"MPa"],
+  ["torsion","twist_deg",+tors.phiDeg.toFixed(4),"deg"],["torsion","power_kW",+tors.powerKw.toFixed(3),"kW"],
+  ["torsion","safety_factor",tors.sf===Infinity?"":+tors.sf.toFixed(3),""],
+  ["fatigue","Sut_MPa",o.fSut,"MPa"],["fatigue","Se_MPa",+fm.Se.toFixed(2),"MPa"],
+  ["fatigue","Sa_eq_goodman_MPa",g.valid&&fin(g.eq)?+g.eq.toFixed(2):"","MPa"],
+  ["fatigue","predicted_life_cycles",life===Infinity?"":(fin(life)?Math.round(life):""),"cycles"],
+  ["fatigue","miner_damage_D",minerD===Infinity?"":+minerD.toFixed(5),""],
+  ["fatigue","life_status",(o.fSm+o.fSa>=o.fSut)?"outside_model_static_fracture":(fin(life)&&life>0&&life<1000)?"outside_model_low_cycle":life===Infinity?"infinite_below_Se":(fin(life)&&life>0?"finite":"undefined"),""],
+  ["beam","safety_factor_status",beam.sf===Infinity?"infinite_no_stress":"finite",""],
+  ["torsion","valid",R.tors.valid?"yes":"no_inner_diameter_ge_outer",""],
+  ["inputs","beam_section",o.bSection+" b/d="+o.bB+"mm h="+o.bH+"mm E="+o.bE+"GPa yield="+o.bYield+"MPa",""],
+  ["inputs","torsion","L="+o.sL+"m D="+o.sD+"mm d="+o.sDi+"mm G="+o.sG+"GPa rpm="+o.sRpm+" yield="+o.sYield+"MPa",""],
+  ["inputs","fatigue","ka="+o.fKa+" kb="+o.fKb+" Sa="+o.fSa+"MPa Sm="+o.fSm+"MPa",""]
+ ];
+ R.miner.forEach((m,i)=>rows.push(["miner_block","block_"+(i+1),
+  "Sa="+m.Sa+" Sm="+m.Sm+" n="+m.n+" Sa_eq="+(m.valid?m.eq.toFixed(2):"invalid")+
+  " N="+(m.N===Infinity?"infinite":Math.round(m.N))+" damage="+(m.dmg===Infinity?"ge_1":m.dmg.toFixed(6)),""]));
+ allMaterials().forEach(m=>rows.push(["material",isAr()?m.nameAr:m.nameEn,
+  "E="+m.E+" GPa; rho="+m.rho+" kg/m3; yield="+m.yield+" MPa; UTS="+m.uts+" MPa; "+m.src,""]));
+ return rows;
+}
+function download(name,content,type){
+ const blob=new Blob([content],{type:type+";charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function exportCSV(){
+ const csv=exportRows().map(r=>r.map(safeCell).join(",")).join("\r\n");
+ download("lab15-materials-results.csv","\uFEFF"+csv,"text/csv");
+ logEvent("صُدّرت النتائج CSV.","Exported results as CSV.");
+}
+function exportJSON(){
+ const rows=exportRows().slice(1);
+ const obj={lab:"LAB 15 — Materials Science & Mechanics of Materials Lab",
+  developer:"Developer Mortada / المطور مرتضى",exportedAt:new Date().toISOString(),results:{},materials:[]};
+ rows.forEach(r=>{
+  if(r[0]==="material"){obj.materials.push({name:r[1],detail:r[2]});return;}
+  if(!obj.results[r[0]])obj.results[r[0]]={};
+  obj.results[r[0]][r[1]]={value:r[2]===""?null:r[2],unit:r[3]};});
+ download("lab15-materials-results.json",JSON.stringify(obj,null,2),"application/json");
+ logEvent("صُدّرت النتائج JSON.","Exported results as JSON.");
+}
+
+/* ---------- Language ---------- */
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.documentElement.dir=isAr()?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(el=>{
+  const v=isAr()?el.getAttribute("data-ar"):el.getAttribute("data-en");
+  if(v!=null)el.textContent=v;
+ });
+ $("langAr").setAttribute("aria-pressed",String(isAr()));
+ $("langEn").setAttribute("aria-pressed",String(!isAr()));
+ $("sabInput").placeholder=isAr()?"اسأل صابونة عن المختبر…":"Ask Sabouna about the lab…";
+ ["tensileCsvMsg","minerMsg","matMsg"].forEach(id=>{$(id).innerHTML="";});
+ const ariaMap={sabBtn:["صابونة AI","Sabouna AI"],sabPanel:["صابونة AI","Sabouna AI"],
+  sabClose:["إغلاق","Close"],ssChart:["رسم الإجهاد والانفعال","Stress-strain chart"],
+  mohrChart:["دائرة مور","Mohr circle"],thetaChart:["الإجهاد مقابل الزاوية","Stress versus theta"],
+  beamChart:["مخططا القص والعزم","Shear and moment diagrams"],snChart:["منحنى S-N للكلال","Fatigue S-N curve"],
+  ashbyChart:["مخطط Ashby","Ashby chart"]};
+ Object.keys(ariaMap).forEach(id=>{const el=$(id);if(el)el.setAttribute("aria-label",isAr()?ariaMap[id][0]:ariaMap[id][1]);});
+ document.querySelector("nav.top").setAttribute("aria-label",isAr()?"أقسام المختبر":"Lab sections");
+ document.querySelector(".langbar").setAttribute("aria-label",isAr()?"اللغة":"Language");
+ try{history.replaceState(null,"","?lang="+lang);}catch(e){}
+ renderQuick();renderEvents();render();
+}
+
+/* ---------- Sabouna AI ---------- */
+const sabHistory=[];
+function sabAdd(text,who){
+ const d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+ $("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;return d;
+}
+const QUICK=[
+ {ar:"ما هذا المختبر؟",en:"What is this lab?"},
+ {ar:"اشرح اختبار الشد",en:"Explain the tensile test"},
+ {ar:"ما حالة لوحة التحكم؟",en:"What does the dashboard show?"},
+ {ar:"اشرح دائرة مور",en:"Explain Mohr's circle"},
+ {ar:"حدود النموذج",en:"Model limits"}
+];
+function renderQuick(){
+ $("sabQuick").innerHTML="";
+ QUICK.forEach(q=>{const b=document.createElement("button");b.type="button";
+  b.textContent=isAr()?q.ar:q.en;b.addEventListener("click",()=>sabAsk(b.textContent));
+  $("sabQuick").appendChild(b);});
+}
+function hasWord(q,words){
+ return words.some(w=>{
+  const escW=w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  if(/[\u0600-\u06FF]/.test(w)){
+   /* Arabic word boundaries: optional و/ف/ب/ل + ال prefix, word stands alone
+      (أمور does not match مور, الشدائد does not match الشد). */
+   return new RegExp("(?:^|\\s)(?:[وفبل])?(?:ال)?"+escW+"(?=$|\\s|[؟?.,،:؛!])").test(q);
+  }
+  return new RegExp("\\b"+escW+"\\b","i").test(q);
+ });
+}
+function localAnswer(qRaw){
+ const q=qRaw.toLowerCase().replace(/[\u064B-\u0652\u0670]/g,""); /* strip Arabic diacritics */const {tens,mohr,beam,tors,fm,minerD,o}=R;
+ if(hasWord(q,["ما اسمك","ما اسمها","من أنت","what is your name","who are you"]))
+  return isAr()?"أنا صابونة AI 🔴 مساعدة LAB 15 من تطوير المطور مرتضى / Developer Mortada."
+               :"I am Sabouna AI 🔴 the LAB 15 assistant, developed by Developer Mortada / المطور مرتضى.";
+ if(hasWord(q,["من صنعك","من طورك","من المطور","who made you","who developed","developer mortada","المطور مرتضى"]))
+  return isAr()?"أنا صابونة AI، مساعدة هذا المختبر. طوّرني المطور مرتضى / Developer Mortada ضمن MURTAZA ENGINEERING & TECHNOLOGY LABS."
+               :"I am Sabouna AI, this lab's assistant. I was developed by Developer Mortada / المطور مرتضى within MURTAZA ENGINEERING & TECHNOLOGY LABS.";
+ if(hasWord(q,["ما هذا المختبر","what is this lab","عن المختبر","about this lab"]))
+  return isAr()?"LAB 15 مختبر علم المواد وميكانيكا المواد: شدّ مع تحليل CSV، دائرة مور، انحناء، التواء، كلال، واختيار مواد — كلها محسوبة حياً. الآن E="+fmt(tens.E_GPa,1)+" GPa وUTS="+fmt(tens.uts,0)+" MPa من منحنى الشدّ الحالي."
+               :"LAB 15 is the Materials Science & Mechanics of Materials Lab: tensile with CSV analysis, Mohr's circle, bending, torsion, fatigue and materials selection — all computed live. Right now E="+fmt(tens.E_GPa,1)+" GPa and UTS="+fmt(tens.uts,0)+" MPa from the current tensile curve.";
+ if(hasWord(q,["اختبار الشد","الشد","tensile","stress-strain","stress strain","الخضوع","yield strength","offset yield"]))
+  return isAr()?"قسم الشدّ: اختر مادة نموذجية موسومة أو استورد CSV بأعمدة strain,stress. الحالي: E="+fmt(tens.E_GPa,1)+" GPa (R²="+fmt(tens.R2,3)+")، خضوع إزاحة 0.2%="+(tens.yieldOff?fmt(tens.yieldOff.s,0)+" MPa":"غير معرّف")+"، UTS="+fmt(tens.uts,0)+" MPa، متانة="+fmt(tens.toughness,1)+" MJ/m³."
+               :"Tensile section: pick a labelled typical material or import a strain,stress CSV. Current: E="+fmt(tens.E_GPa,1)+" GPa (R²="+fmt(tens.R2,3)+"), 0.2% offset yield="+(tens.yieldOff?fmt(tens.yieldOff.s,0)+" MPa":"undefined")+", UTS="+fmt(tens.uts,0)+" MPa, toughness="+fmt(tens.toughness,1)+" MJ/m³.";
+ if(hasWord(q,["دائرة مور","مور","mohr","principal stress","الإجهادات الرئيسية","von mises","tresca"]))
+  return isAr()?"دائرة مور الحالية: σ1="+fmt(mohr.s1,1)+" MPa، σ2="+fmt(mohr.s2,1)+" MPa، τmax="+fmt(mohr.tauMax,1)+" MPa عند θp="+fmt(mohr.thetaP,1)+"°، von Mises="+fmt(mohr.vm,1)+" MPa مقابل خضوع "+fmt(o.mYield,0)+" MPa."
+               :"Current Mohr circle: σ1="+fmt(mohr.s1,1)+" MPa, σ2="+fmt(mohr.s2,1)+" MPa, τmax="+fmt(mohr.tauMax,1)+" MPa at θp="+fmt(mohr.thetaP,1)+"°, von Mises="+fmt(mohr.vm,1)+" MPa vs yield "+fmt(o.mYield,0)+" MPa.";
+ if(hasWord(q,["الانحناء","عارضة","beam bending","bending","deflection","الانحراف"]))
+  return isAr()?"العارضة الحالية: أقصى عزم "+fmt(beam.Mmax,2)+" kN·m، إجهاد انحناء "+fmt(beam.sigma,1)+" MPa، انحراف "+fmt(beam.deltaMm,2)+" mm، عامل أمان "+sfText(beam.sf)+". غيّر الحالة والحمل والمقطع من قسم الانحناء."
+               :"Current beam: max moment "+fmt(beam.Mmax,2)+" kN·m, bending stress "+fmt(beam.sigma,1)+" MPa, deflection "+fmt(beam.deltaMm,2)+" mm, safety factor "+sfText(beam.sf)+". Change case, load and section in the bending section.";
+ if(hasWord(q,["الالتواء","torsion","shaft"])){
+  if(!tors.valid)return isAr()?"مدخلات الالتواء غير صالحة حالياً: القطر الداخلي يجب أن يكون أصغر من الخارجي."
+                                :"Torsion inputs are currently invalid: inner diameter must be smaller than outer.";
+  return isAr()?"العمود الحالي: τmax="+fmt(tors.tau,1)+" MPa، زاوية التواء "+fmt(tors.phiDeg,2)+"°، قدرة "+fmt(tors.powerKw,1)+" kW عند "+fmtInt(o.sRpm)+" rpm، عامل أمان "+sfText(tors.sf)+"."
+               :"Current shaft: τmax="+fmt(tors.tau,1)+" MPa, twist "+fmt(tors.phiDeg,2)+"°, power "+fmt(tors.powerKw,1)+" kW at "+fmtInt(o.sRpm)+" rpm, safety factor "+sfText(tors.sf)+".";}
+ if(hasWord(q,["الكلال","fatigue","basquin","goodman","miner","s-n"]))
+  return isAr()?"الكلال الحالي: Se="+fmt(fm.Se,0)+" MPa (نموذج Basquin/Marin مبسط موسوم)، ضرر Miner D="+(minerD===Infinity?"≥1":fmt(minerD,3))+". عدّل كتل Sa,Sm,n في قسم الكلال. التقديرات تقريبية."
+               :"Current fatigue: Se="+fmt(fm.Se,0)+" MPa (labelled simplified Basquin/Marin model), Miner damage D="+(minerD===Infinity?"≥1":fmt(minerD,3))+". Edit the Sa,Sm,n blocks in the fatigue section. Estimates are approximate.";
+ if(hasWord(q,["اختيار المواد","ashby","materials selection","الجساءة النوعية"]))
+  return isAr()?"قسم اختيار المواد يقارن E والكثافة والخضوع وUTS (قيم نموذجية موسومة) مع E/ρ وσy/ρ ومخطط Ashby، ويمكنك استيراد موادك CSV. الأعلى جساءة نوعية الآن: "+R.bestSpecE.nameAr+"."
+               :"The materials section compares E, density, yield and UTS (labelled typical values) with E/ρ, σy/ρ and an Ashby chart; you can import your own materials CSV. Highest specific stiffness now: "+R.bestSpecE.nameEn+".";
+ if(hasWord(q,["لوحة التحكم","dashboard","المؤشرات"]))
+  return isAr()?"اللوحة تعرض 12 مؤشراً حياً: E="+fmt(tens.E_GPa,1)+" GPa، σ1="+fmt(mohr.s1,1)+" MPa، إجهاد انحناء "+fmt(beam.sigma,1)+" MPa، قصّ التواء "+fmt(tors.tau,1)+" MPa، Se="+fmt(fm.Se,0)+" MPa، وضرر Miner "+(minerD===Infinity?"≥1":fmt(minerD,3))+"."
+               :"The dashboard shows 12 live indicators: E="+fmt(tens.E_GPa,1)+" GPa, σ1="+fmt(mohr.s1,1)+" MPa, bending stress "+fmt(beam.sigma,1)+" MPa, torsion shear "+fmt(tors.tau,1)+" MPa, Se="+fmt(fm.Se,0)+" MPa, Miner damage "+(minerD===Infinity?"≥1":fmt(minerD,3))+".";
+ if(hasWord(q,["تصدير النتائج","export results","export csv","استيراد csv","import csv"]))
+  return isAr()?"التصدير من أزرار اللوحة (CSV/JSON بلا NaN). الاستيراد: منحنى شدّ strain,stress، كتل كلال Sa,Sm,n، أو مواد name,E_GPa,density,yield_MPa,uts_MPa — كلها تبقى على جهازك."
+               :"Export from the dashboard buttons (CSV/JSON, no NaN). Import: tensile curve strain,stress, fatigue blocks Sa,Sm,n, or materials name,E_GPa,density,yield_MPa,uts_MPa — all stay on your device.";
+ if(hasWord(q,["حدود النموذج","model limits"]))
+  return isAr()?"أهم الحدود: قيم مواد نموذجية موسومة، منحنى شدّ نموذجي ثنائي الخطية تعليمي، إجهاد مستوٍ فقط لمور، أويلر–برنولي للانحناء، أعمدة دائرية للالتواء، وكلال Basquin/Marin مبسط تقريبي. التفاصيل في قسم النظرية."
+               :"Key limits: labelled typical material values, bilinear teaching tensile model, plane stress only for Mohr, Euler–Bernoulli bending, circular shafts for torsion, and approximate simplified Basquin/Marin fatigue. See the theory section.";
+ if(hasWord(q,["كيف أستخدم","طريقة الاستخدام","how to use","how do i use"]))
+  return isAr()?"ابدأ من اللوحة، ثم عدّل مدخلات أي وحدة من الست وستتحدث النتائج والرسوم فوراً. جرّب استيراد CSV للشدّ، وصدّر النتائج من اللوحة، واسألني عن أي قسم."
+               :"Start at the dashboard, then edit any of the six modules' inputs and results/charts update instantly. Try importing a tensile CSV, export results from the dashboard, and ask me about any section.";
+ return null;
+}
+let sabBusy=false;
+async function sabAsk(text){
+ const q=String(text||"").trim();if(!q||sabBusy)return;
+ const histBefore=sabHistory.slice(-10);
+ sabAdd(q,"user");sabHistory.push({role:"user",content:q});
+ if(sabHistory.length>40)sabHistory.splice(0,sabHistory.length-40);
+ const local=localAnswer(q);
+ if(local){sabAdd(local,"bot");sabHistory.push({role:"assistant",content:local});return;}
+ sabBusy=true;
+ const thinking=sabAdd(isAr()?"صابونة تفكّر…":"Sabouna is thinking…","bot");
+ try{
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),30000);
+  const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+   method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,
+   body:JSON.stringify({message:q,project:"LAB 15 — Materials Science & Mechanics of Materials Lab",
+    lang:lang,history:histBefore})});
+  clearTimeout(timer);
+  const data=await res.json().catch(()=>null);
+  if(res.ok&&data&&data.reply){thinking.textContent=data.reply;sabHistory.push({role:"assistant",content:data.reply});}
+  else{thinking.textContent=(data&&data.error)?data.error:(isAr()
+   ?"خدمة صابونة العامة غير متاحة حالياً — اسألني عن أقسام المختبر وبياناته الحية وسأجيب محلياً."
+   :"Sabouna's general service is unavailable right now — ask me about the lab sections and live data and I will answer locally.");}
+ }catch(e){
+  thinking.textContent=isAr()
+   ?"تعذّر الوصول لخدمة صابونة العامة حالياً — اسألني عن أقسام المختبر وبياناته الحية وسأجيب محلياً."
+   :"Could not reach Sabouna's general service right now — ask me about the lab sections and live data and I will answer locally.";
+ }
+ sabBusy=false;
+ $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;
+}
+
+/* ---------- Wiring ---------- */
+function init(){
+ const inputIds=["tE","tSy","tUts","tEf","mSx","mSy","mTxy","mYield","mTheta",
+  "bType","bL","bLoad","bSection","bB","bH","bE","bYield",
+  "sT","sL","sD","sDi","sG","sRpm","sYield","fSut","fKa","fKb","fSa","fSm",
+  "matSort","matMinE","matMaxRho"];
+ inputIds.forEach(id=>{$(id).addEventListener("input",render);$(id).addEventListener("change",render);});
+ document.querySelectorAll("input[type=number]").forEach(el=>{
+  el.addEventListener("change",()=>{
+   const min=parseFloat(el.min),max=parseFloat(el.max);let v=parseFloat(el.value);
+   if(!isFinite(v))v=parseFloat(el.defaultValue);
+   if(isFinite(min))v=Math.max(min,v);if(isFinite(max))v=Math.min(max,v);
+   if(String(v)!==el.value){el.value=v;
+    logEvent("صُحّحت قيمة خارج النطاق في حقل "+el.id+" إلى "+v+".",
+             "Corrected an out-of-range value in field "+el.id+" to "+v+".");}
+   render();
+  });
+ });
+ $("minerText").addEventListener("input",()=>msgBox("minerMsg",
+  isAr()?"تعديلات غير مطبّقة — اضغط «حساب ضرر Miner».":"Unapplied edits — press “Compute Miner damage”.",""));
+ $("tensileCsv").addEventListener("input",()=>{if(tensileSource!=="model")msgBox("tensileCsvMsg",
+  isAr()?"النص معدَّل — النتائج الحالية من الاستيراد السابق حتى تعيد التحليل.":"Text edited — current results are from the previous import until you re-analyse.","");});
+ $("matCsv").addEventListener("input",()=>{if(importedMaterials.length)msgBox("matMsg",
+  isAr()?"النص معدَّل — اضغط «استيراد المواد» لتطبيقه.":"Text edited — press “Import materials” to apply.","");});
+ ["fSut","fKa","fKb"].forEach(id=>$(id).addEventListener("input",()=>{$("minerMsg").innerHTML="";}));
+ $("matSel").addEventListener("change",()=>{
+  const p=PRESETS[$("matSel").value];
+  if(p){$("tE").value=p.E;$("tSy").value=p.sy;$("tUts").value=p.uts;$("tEf").value=p.ef;
+   tensileSource="model";csvPoints=null;msgBox("tensileCsvMsg","","");
+   logEvent("اختيرت مادة نموذجية موسومة للشدّ.","Selected a labelled typical tensile material.");}
+  render();
+ });
+ ["tE","tSy","tUts","tEf"].forEach(id=>$(id).addEventListener("input",()=>{
+  if(tensileSource==="model")$("matSel").value="custom";}));
+ $("tensileImport").addEventListener("click",()=>importTensileCSV($("tensileCsv").value,"csv"));
+ $("tensileSample").addEventListener("click",syntheticSample);
+ $("tensileModel").addEventListener("click",()=>{
+  tensileSource="model";csvPoints=null;
+  const match=Object.keys(PRESETS).find(k=>{const pr=PRESETS[k];
+   return +$("tE").value===pr.E&&+$("tSy").value===pr.sy&&+$("tUts").value===pr.uts&&+$("tEf").value===pr.ef;});
+  $("matSel").value=match||"custom";msgBox("tensileCsvMsg",
+   isAr()?"عدت لنموذج المادة التعليمي الموسوم.":"Back to the labelled teaching material model.","ok");render();});
+ $("tensileFile").addEventListener("change",e=>readFileInto(e.target,t=>{$("tensileCsv").value=t;importTensileCSV(t,"csv");},"tensileCsvMsg"));
+ $("minerApply").addEventListener("click",()=>applyMiner($("minerText").value));
+ $("minerFile").addEventListener("change",e=>readFileInto(e.target,t=>{$("minerText").value=t;applyMiner(t);},"minerMsg"));
+ $("matImport").addEventListener("click",()=>importMaterials($("matCsv").value));
+ $("matFile").addEventListener("change",e=>readFileInto(e.target,t=>{$("matCsv").value=t;importMaterials(t);},"matMsg"));
+ $("exportCsv").addEventListener("click",exportCSV);
+ $("exportJson").addEventListener("click",exportJSON);
+ $("langAr").addEventListener("click",()=>{lang="ar";applyLang();
+  logEvent("بُدّلت اللغة إلى العربية.","Language switched to Arabic.");});
+ $("langEn").addEventListener("click",()=>{lang="en";applyLang();
+  logEvent("بُدّلت اللغة إلى الإنجليزية.","Language switched to English.");});
+ /* Sabouna panel + eyes */
+ const btn=$("sabBtn"),panel=$("sabPanel");
+ btn.addEventListener("click",()=>{
+  const open=panel.classList.toggle("open");
+  btn.setAttribute("aria-expanded",String(open));
+  if(open&&!$("sabMsgs").children.length)
+   sabAdd(isAr()?"أهلاً! أنا صابونة AI 🔴 اسألني عن الشدّ أو مور أو الانحناء أو الالتواء أو الكلال أو اختيار المواد، أو أي سؤال عام."
+                :"Hi! I am Sabouna AI 🔴 Ask me about tensile, Mohr, bending, torsion, fatigue or materials selection, or any general question.","bot");
+  if(open)$("sabInput").focus();
+ });
+ $("sabClose").addEventListener("click",()=>{panel.classList.remove("open");
+  btn.setAttribute("aria-expanded","false");btn.focus();});
+ document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&panel.classList.contains("open")){
+   panel.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.focus();}});
+ $("sabForm").addEventListener("submit",e=>{e.preventDefault();
+  const v=$("sabInput").value;$("sabInput").value="";sabAsk(v);});
+ const pupils=document.querySelectorAll("#sabBtn .pupil");
+ function moveEyes(x,y){
+  const r=btn.getBoundingClientRect();
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const dx=x-cx,dy=y-cy,len=Math.hypot(dx,dy)||1;
+  const px=Math.max(-3,Math.min(3,dx/len*3)),py=Math.max(-3.5,Math.min(3.5,dy/len*3.5));
+  pupils.forEach(p=>{p.style.transform="translate("+px+"px,"+py+"px)";});
+ }
+ document.addEventListener("pointermove",e=>moveEyes(e.clientX,e.clientY),{passive:true});
+ document.addEventListener("touchmove",e=>{if(e.touches[0])moveEyes(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+ document.addEventListener("touchstart",e=>{if(e.touches[0])moveEyes(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+ let resizeTimer=null;
+ window.addEventListener("resize",()=>{clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{document.querySelectorAll("canvas.plot").forEach(c=>{delete c.dataset.dpr;});render();},180);});
+ applyLang();
+ logEvent("فُتح LAB 15 — لوحة 12 مؤشراً حية من الوحدات الست.",
+          "LAB 15 opened — 12 live dashboard indicators from the six modules.");
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+
+<script>
+/* ===== MORTADA ANIMATION SYSTEM v2 (MZ-ANIM-V2-ALL) — مشهد بطل حي + جسيمات أمامية ===== */
+(function(){
+"use strict";
+var THEME="network",CAP="LIVE NETWORK · REAL-TIME MOTION";
+var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var COL=["#34ffb2","#38e1ff","#8a7dff","#ff5ea8","#ffd166"];
+function mkScene(){
+  var host=document.querySelector("header.hero, .hero, header, nav")||document.querySelector(".wrap,main,.container")||document.body;
+  var d=document.createElement("div");d.className="mz-scene";d.setAttribute("aria-hidden","true");
+  d.innerHTML='<canvas></canvas><div class="mz-cap">'+CAP+'</div>';
+  if(host===document.body||host.classList.contains("wrap")||host.tagName==="MAIN"){host.insertBefore(d,host.firstChild);}
+  else if(host.parentNode){host.parentNode.insertBefore(d,host.nextSibling);}
+  return d.querySelector("canvas");
+}
+var cv=mkScene(),ctx=cv.getContext("2d"),W=0,H=0,t=0,raf=0,running=true;
+var pc=document.createElement("canvas");pc.className="mz-particles";pc.setAttribute("aria-hidden","true");
+document.body.appendChild(pc);var px=pc.getContext("2d"),parts=[];
+function resize(){
+  var r=(cv.parentNode||cv).getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  W=Math.max(r.width,50);H=Math.max(r.height,50);
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  pc.width=innerWidth;pc.height=innerHeight;
+  var n=Math.min(46,Math.max(20,Math.round(innerWidth/28)));parts=[];
+  for(var i=0;i<n;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:1+Math.random()*2.2,s:.25+Math.random()*.7,c:COL[i%COL.length],p:Math.random()*6.28});
+}
+function glow(x,y,r,c){var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();}
+function orbitScene(cx,cy,R){
+  glow(cx,cy,R*1.15,"rgba(56,225,255,.30)");
+  var g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);
+  g.addColorStop(0,"#7df3ff");g.addColorStop(.55,"#1d7fd6");g.addColorStop(1,"#062a5e");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill();
+  ctx.strokeStyle="rgba(190,245,255,.55)";ctx.lineWidth=1;
+  for(var i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(cx,cy,R*Math.abs(Math.cos(t*.5+i*.63))+.01,R,0,0,6.283);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(cx,cy+i*R*.36,R*Math.cos(i*.36),R*.16,0,0,6.283);ctx.stroke();}
+  for(var k=0;k<4;k++){var rx=R*(1.45+k*.34),ry=rx*.42,tilt=-.42+k*.2;
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(tilt);
+    ctx.strokeStyle=COL[k];ctx.globalAlpha=.75;ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    for(var s=0;s<3;s++){var a=t*(.55-k*.08)+s*2.09+k,sx=Math.cos(a)*rx,sy=Math.sin(a)*ry;
+      ctx.strokeStyle=COL[k];ctx.setLineDash([4,7]);ctx.lineDashOffset=-t*36;ctx.globalAlpha=.65;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(sx,sy);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+      glow(sx,sy,17,COL[k]);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(sx,sy,3.4,0,6.283);ctx.fill();}
+    ctx.restore();}
+  var pr=(t*46)%(R*1.9);ctx.strokeStyle="rgba(52,255,178,"+(0.75*(1-pr/(R*1.9)))+")";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,R+pr,0,6.283);ctx.stroke();
+}
+function networkScene(cx,cy,R){
+  var N=11,nodes=[];
+  for(var i=0;i<N;i++){var a=t*.22+i*(6.283/N),rr=R*(1.25+((i*37)%10)/16);
+    nodes.push({x:cx+Math.cos(a)*rr*1.55,y:cy+Math.sin(a)*rr*.72,c:COL[i%COL.length]});}
+  glow(cx,cy,R*1.5,"rgba(138,125,255,.34)");
+  nodes.forEach(function(n,i){
+    ctx.strokeStyle="rgba(56,225,255,.4)";ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(n.x,n.y);ctx.stroke();
+    var m=nodes[(i+1)%N];ctx.strokeStyle="rgba(138,125,255,.30)";
+    ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);ctx.stroke();
+    var p=((t*.35)+(i*.17))%1;glow(cx+(n.x-cx)*p,cy+(n.y-cy)*p,13,n.c);
+    glow(n.x,n.y,24,n.c);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(n.x,n.y,4,0,6.283);ctx.fill();});
+  glow(cx,cy,44,"rgba(52,255,178,.8)");ctx.fillStyle="#eafff5";
+  ctx.beginPath();ctx.arc(cx,cy,11+Math.sin(t*3)*2,0,6.283);ctx.fill();
+}
+function waveScene(cx,cy,R){
+  for(var k=0;k<5;k++){ctx.strokeStyle=COL[k];ctx.lineWidth=2.6-k*.3;ctx.globalAlpha=.95-k*.13;
+    ctx.shadowColor=COL[k];ctx.shadowBlur=13;ctx.beginPath();
+    for(var x=0;x<=W;x+=5){var y=cy+Math.sin(x*.016+t*(1.6+k*.35)+k*1.25)*(26+k*13)*Math.sin(x/W*Math.PI);
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke();ctx.shadowBlur=0;ctx.globalAlpha=1;}
+  for(var i=0;i<26;i++){var bx=(i/25)*W,bh=Math.abs(Math.sin(t*2.4+i*1.7))*(34+((i*53)%46));
+    ctx.fillStyle=COL[i%COL.length];ctx.globalAlpha=.5;
+    ctx.fillRect(bx-3,H-34-bh,6,bh);ctx.globalAlpha=1;}
+}
+function atomScene(cx,cy,R){
+  glow(cx,cy,R*1.4,"rgba(255,94,168,.30)");
+  for(var k=0;k<4;k++){ctx.save();ctx.translate(cx,cy);ctx.rotate(k*Math.PI/4+t*.14);
+    ctx.strokeStyle=COL[k];ctx.globalAlpha=.8;ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.ellipse(0,0,R*1.9,R*.68,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    for(var s=0;s<2;s++){var a=t*(1.1+k*.22)+s*Math.PI,ex=Math.cos(a)*R*1.9,ey=Math.sin(a)*R*.68;
+      glow(ex,ey,19,COL[k]);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(ex,ey,4,0,6.283);ctx.fill();}
+    ctx.restore();}
+  glow(cx,cy,52,"rgba(255,209,102,.85)");ctx.fillStyle="#fff7e0";
+  ctx.beginPath();ctx.arc(cx,cy,16+Math.sin(t*3.4)*3,0,6.283);ctx.fill();
+}
+function circuitScene(cx,cy,R){
+  ctx.lineWidth=2;
+  for(var i=0;i<14;i++){var y=24+i*((H-48)/13),x0=(i%3)*70+16;
+    ctx.strokeStyle=COL[i%COL.length];ctx.globalAlpha=.55;ctx.beginPath();
+    ctx.moveTo(x0,y);ctx.lineTo(cx-R+((i*67)%90),y);ctx.lineTo(cx-R+((i*67)%90),cy+((i%5)-2)*26);
+    ctx.lineTo(cx,cy+((i%5)-2)*26);ctx.stroke();ctx.globalAlpha=1;
+    var p=((t*.5)+(i*.13))%1;glow(x0+(cx-x0)*p,y,12,COL[i%COL.length]);}
+  var s=R*1.05;ctx.save();ctx.translate(cx,cy);
+  ctx.fillStyle="rgba(8,24,48,.92)";ctx.strokeStyle="#38e1ff";ctx.lineWidth=2.4;
+  ctx.shadowColor="#38e1ff";ctx.shadowBlur=26;
+  ctx.beginPath();ctx.roundRect(-s/2,-s/2,s,s,16);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+  ctx.strokeStyle="rgba(52,255,178,.85)";
+  for(var j=0;j<6;j++){var o=-s/2+12+j*(s-24)/5;
+    ctx.beginPath();ctx.moveTo(o,-s/2);ctx.lineTo(o,-s/2-20);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(o,s/2);ctx.lineTo(o,s/2+20);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-s/2,o);ctx.lineTo(-s/2-20,o);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(s/2,o);ctx.lineTo(s/2+20,o);ctx.stroke();}
+  glow(0,0,s*.62,"rgba(52,255,178,.55)");ctx.fillStyle="#eafff5";
+  ctx.beginPath();ctx.arc(0,0,13+Math.sin(t*3.2)*3,0,6.283);ctx.fill();ctx.restore();
+}
+function codeScene(cx,cy,R){
+  ctx.font="700 17px monospace";ctx.textAlign="center";
+  var glyphs="01<>{}[]();=+-*/#@$%";
+  for(var i=0;i<Math.floor(W/34);i++){var x=20+i*34,sp=44+((i*71)%70),off=(t*sp+i*97)%(H+160);
+    for(var j=0;j<7;j++){var y=off-j*24;if(y<8||y>H-8)continue;
+      ctx.fillStyle=COL[(i+j)%COL.length];ctx.globalAlpha=1-j*.13;
+      ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=j===0?14:0;
+      ctx.fillText(glyphs[(i*7+j+Math.floor(t*2))%glyphs.length],x,y);}}
+  ctx.shadowBlur=0;ctx.globalAlpha=1;glow(cx,cy,R*1.2,"rgba(52,255,178,.26)");
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  var cx=W/2,cy=H/2-8,R=Math.min(W,H)*.27;
+  ({orbit:orbitScene,network:networkScene,wave:waveScene,atom:atomScene,
+    circuit:circuitScene,code:codeScene}[THEME]||networkScene)(cx,cy,R);
+  px.clearRect(0,0,innerWidth,innerHeight);
+  parts.forEach(function(p){p.y-=p.s;p.x+=Math.sin(t*1.4+p.p)*.35;
+    if(p.y<-6){p.y=innerHeight+6;p.x=Math.random()*innerWidth;}
+    px.globalAlpha=.55+.45*Math.sin(t*2.6+p.p);px.fillStyle=p.c;
+    px.shadowColor=p.c;px.shadowBlur=9;
+    px.beginPath();px.arc(p.x,p.y,p.r,0,6.283);px.fill();});
+  px.globalAlpha=1;px.shadowBlur=0;
+}
+function loop(){if(!running)return;t+=.016;draw();raf=requestAnimationFrame(loop);}
+resize();addEventListener("resize",function(){resize();if(reduced)draw();});
+if(reduced){t=1.2;draw();}
+else{loop();
+  document.addEventListener("visibilitychange",function(){
+    running=!document.hidden;if(running)loop();else cancelAnimationFrame(raf);});}
+})();
+</script>
+
+</body>
+</html>
